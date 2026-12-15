@@ -8,3 +8,4 @@
 # Private boards and their expected reports stay on this machine.
 /Tests/boards.local.txt
 /Tests/Golden/private/
+/dist/
