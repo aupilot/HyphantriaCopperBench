@@ -76,7 +76,7 @@ let usage = """
     """
 
 func fail(_ message: String, _ code: Int32 = Exit.input) -> Never {
-    fflush(stdout)
+    fflush(nil)
     FileHandle.standardError.write(Data("copperbench: \(message)\n".utf8))
     exit(code)
 }
