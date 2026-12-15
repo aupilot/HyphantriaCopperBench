@@ -1,0 +1,81 @@
+diff -ruN a/HyphantriaCore/ElectricalRuleChecker.swift b/HyphantriaCore/ElectricalRuleChecker.swift
+--- a/HyphantriaCore/ElectricalRuleChecker.swift
++++ b/HyphantriaCore/ElectricalRuleChecker.swift
+@@ -1,5 +1,5 @@
+ import Foundation
+-import CryptoKit
++import CopperHash
+ 
+ /// Derived diagnostics, deliberately not Codable or stored in Project.
+ public struct ERCIssue: Hashable, Sendable, Identifiable {
+diff -ruN a/HyphantriaCore/PCBBoardFeatures.swift b/HyphantriaCore/PCBBoardFeatures.swift
+--- a/HyphantriaCore/PCBBoardFeatures.swift
++++ b/HyphantriaCore/PCBBoardFeatures.swift
+@@ -1,4 +1,3 @@
+-import CoreGraphics
+ import Foundation
+ 
+ public struct MountingHoleID: StableIdentifier {
+@@ -188,24 +187,10 @@
+     public var isFilled: Bool { kind == .text || (kind == .region && width == nil) }
+     public var isBottom: Bool { layer.hasPrefix("B.") }
+ 
+-    public var textTransform: CGAffineTransform {
+-        let angle = (rotationDegrees ?? 0) * .pi / 180, mirror: CGFloat = isBottom != (mirrored == true) ? -1 : 1
+-        let centre = points.first ?? .meters(0, 0)
+-        return CGAffineTransform(a: cos(angle) * mirror, b: sin(angle) * mirror, c: -sin(angle), d: cos(angle),
+-                                 tx: centre.x.siValue, ty: centre.y.siValue)
+-    }
+-    /// Filled contours in board metres, including the holes inside letters.
+-    public var textRings: [[CGPoint]] {
+-        guard kind == .text else { return [] }
+-        let transform = textTransform
+-        return SilkText.glyphs(text ?? "", height: height?.siValue ?? 0.001, font: font).rings.map { $0.map { $0.applying(transform) } }
+-    }
++    // CopperBench: silk glyph outlines (CoreText) are not built; text has no copper geometry.
+ 
+     public func geometry() throws -> PCBPolygonGeometry {
+-        if kind == .text {
+-            let rings = try textRings.map { ring in try ring.map { try PCBIntegerPoint(.meters($0.x, $0.y)) } }
+-            return try .union([.init(regions: [.init(rings: rings)])])
+-        }
++        if kind == .text { return PCBPolygonGeometry() }
+         if let width { return try .stroke(path, width: width.siValue) }
+         return try .polygon(path)
+     }
+diff -ruN a/HyphantriaCore/PCBDesignRuleCheck.swift b/HyphantriaCore/PCBDesignRuleCheck.swift
+--- a/HyphantriaCore/PCBDesignRuleCheck.swift
++++ b/HyphantriaCore/PCBDesignRuleCheck.swift
+@@ -1,5 +1,5 @@
+ import Foundation
+-import CryptoKit
++import CopperHash
+ 
+ /// An object a rule check points at.
+ public enum PCBRuleObject: Hashable, Sendable {
+diff -ruN a/HyphantriaSerialization/YAMLCodable.swift b/HyphantriaSerialization/YAMLCodable.swift
+--- a/HyphantriaSerialization/YAMLCodable.swift
++++ b/HyphantriaSerialization/YAMLCodable.swift
+@@ -1,5 +1,7 @@
+ import HyphantriaCore
++#if canImport(Darwin)
+ import CoreFoundation
++#endif
+ import Foundation
+ 
+ enum YAMLCodable {
+@@ -23,8 +25,14 @@
+     private static func fromFoundation(_ value: Any) throws -> YAMLValue {
+         if value is NSNull { return .null }
+         if let string = value as? String { return .string(string) }
++        #if !canImport(Darwin)
++        // CopperBench: no CFBoolean outside Apple platforms; Linux Foundation hands back Swift Bools.
++        if type(of: value) == Bool.self, let bool = value as? Bool { return .bool(bool) }
++        #endif
+         if let number = value as? NSNumber {
++            #if canImport(Darwin)
+             if CFGetTypeID(number) == CFBooleanGetTypeID() { return .bool(number.boolValue) }
++            #endif
+             return .number(stableNumber(number.doubleValue))
+         }
+         if let array = value as? [Any] { return .array(try array.map(fromFoundation)) }

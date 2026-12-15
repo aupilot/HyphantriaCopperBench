@@ -1,0 +1,106 @@
+{
+  "version": "2026.12-1",
+  "note": "Changing any value means a new version. Metric curves were calibrated on 2026-12-11 against six hand-routed Hyphantria boards (BMS-human, LetterBox, MotorControl, RCB-STM, RegulatorBoard, camera) so that competent hand routing scores 8 to 9; those boards score 8.2 to 9.2. Each curve is 10 at the theoretical bound and gives those boards' 95th-percentile value a score between 5 and 7, except dangling ends, which they almost never have.",
+  "power_mean_p": -0.5,
+  "floor": 0.5,
+  "finding_threshold": 7,
+  "severity": {
+    "major_below": 3,
+    "minor_below": 6,
+    "note": "A finding's severity comes from its metric score: below 3 major, below 6 minor, otherwise info."
+  },
+  "completion": {
+    "note": "Partial mode only: board = quality × factor, by the fraction of connections routed. Strict mode scores any unrouted board 0.",
+    "factor": [[0, 0], [0.9, 0.2], [0.98, 0.6], [1, 1]]
+  },
+  "via_classes": {
+    "note": "Provisional until design intent (milestone 3). A via inside a pad of its own net at least this large is thermal; a via touching a pour of its own net is a plane via; every other via is a routing via.",
+    "thermal_pad_min_area_mm2": 2
+  },
+  "categories": [
+    {"id": "power_integrity", "name": "Power integrity", "weight": 20, "metrics": []},
+    {"id": "signal_integrity", "name": "Signal integrity", "weight": 20, "metrics": []},
+    {"id": "thermal", "name": "Thermal", "weight": 15, "metrics": []},
+    {"id": "placement", "name": "Placement", "weight": 15, "metrics": []},
+    {"id": "dfm_margin", "name": "DFM margin", "weight": 15, "metrics": []},
+    {
+      "id": "routing_economy",
+      "name": "Routing economy",
+      "weight": 10,
+      "parameters": {
+        "min_estimate_mm": 1,
+        "note": "Nets whose estimated length is below min_estimate_mm are too short for a meaningful detour ratio."
+      },
+      "metrics": [
+        {
+          "id": "detour",
+          "name": "Detour ratio",
+          "unit": "ratio",
+          "curve": [[1, 10], [1.2, 8], [1.55, 5], [2.1, 3], [3, 0.5], [4, 0]],
+          "note": "Routed track length over an octilinear minimum spanning tree of the net's pads. Fully routed nets without pours only."
+        },
+        {
+          "id": "excess_vias",
+          "name": "Routing vias beyond the minimum",
+          "unit": "vias per connection",
+          "curve": [[0, 10], [1, 8.5], [2, 7], [3, 5], [5, 1.5], [6, 0]],
+          "note": "Routing vias (thermal and plane vias excluded) minus the layer changes the pads force, per connection. Two per connection (a dive to an inner layer and back) scores 7."
+        }
+      ]
+    },
+    {
+      "id": "craft",
+      "name": "Craft",
+      "weight": 5,
+      "parameters": {
+        "angle_tolerance_deg": 1,
+        "off_45_min_length_mm": 0.1,
+        "jog_max_offset_widths": 1,
+        "jog_max_length_widths": 5,
+        "pad_entry_off_centre": 0.25,
+        "pad_long_aspect": 1.1,
+        "pad_row_min": 3,
+        "short_end_min_pads": 3,
+        "pad_exit_tolerance_deg": 10,
+        "note": "Geometry inside pad copper is ignored. pad_entry_off_centre is the allowed offset of a track's centre line from the pad centre, as a fraction of the pad's width across the exit. A pad is elongated when its length is at least pad_long_aspect times its width. Parts with at least short_end_min_pads electrical pads must be left out of a pad's short end, within pad_exit_tolerance_deg of its long axis; parts with fewer may be left in any direction. A row is at least pad_row_min pads of one part, alike in size and orientation, side by side; its first and last pads may be left in any direction."
+      },
+      "metrics": [
+        {
+          "id": "acute_angles",
+          "name": "Acute angles",
+          "unit": "corners",
+          "curve": [[0, 10], [1, 6.5], [3, 4], [8, 1], [15, 0]],
+          "note": "Corners between track segments sharing an end, with an inside angle under 90°: acid traps."
+        },
+        {
+          "id": "off_45",
+          "name": "Off-45° track",
+          "unit": "fraction of length",
+          "curve": [[0, 10], [0.05, 8], [0.2, 5], [0.5, 2], [1, 0]],
+          "note": "Share of straight track length not at a multiple of 45°. Arcs are exempt."
+        },
+        {
+          "id": "jogs",
+          "name": "Needless jogs",
+          "unit": "jogs",
+          "curve": [[0, 10], [1, 8], [2, 7], [5, 4], [10, 1], [15, 0]],
+          "note": "A short sideways step between two parallel runs offset by less than jog_max_offset_widths track widths, so the runs overlap: snapping debris rather than a deliberate shift."
+        },
+        {
+          "id": "pad_entries",
+          "name": "Pad exits off the short end or off-centre",
+          "unit": "fraction of entries",
+          "curve": [[0, 10], [0.25, 8], [0.5, 6], [1, 2.5]],
+          "note": "On parts with three or more pads, a track must leave an elongated pad along its long axis, out of a short end, and a square pad along one of its axes. Two-pad parts, round pads and the first and last pad of a row may be left in any direction. Tracks off a pad's centre line count on every pad."
+        },
+        {
+          "id": "dangling",
+          "name": "Dangling stubs",
+          "unit": "ends",
+          "curve": [[0, 10], [1, 4], [3, 0]],
+          "note": "Track ends that touch no pad, via, pour or other track of their net."
+        }
+      ]
+    }
+  ]
+}

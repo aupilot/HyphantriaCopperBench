@@ -1,0 +1,428 @@
+{
+  "version": "2026.12-4",
+  "note": "Changing any value means a new version. Curves were calibrated on 2026-12-11 against six hand-routed Hyphantria boards (BMS-human, LetterBox, MotorControl, RCB-STM, RegulatorBoard, camera) so that competent hand routing scores 8 to 9; those boards score 8.0 to 8.9. Signal integrity, placement and DFM margin were added and calibrated the same day on the same boards. Power integrity, thermal and signal integrity values are geometric estimates from the copper, not simulation.",
+  "power_mean_p": -0.5,
+  "floor": 0.5,
+  "finding_threshold": 7,
+  "severity": {
+    "major_below": 3,
+    "minor_below": 6,
+    "note": "A finding's severity comes from its metric score: below 3 major, below 6 minor, otherwise info."
+  },
+  "completion": {
+    "note": "Partial mode only: board = quality × factor, by the fraction of connections routed. Strict mode scores any unrouted board 0.",
+    "factor": [[0, 0], [0.9, 0.2], [0.98, 0.6], [1, 1]]
+  },
+  "via_classes": {
+    "note": "A via of a heat source's hot pad net that joins another layer and sits in the pad or within thermal_via_reach_mm of it is thermal; so is a via inside any pad of its own net of at least thermal_pad_min_area_mm2. A hot pad is a heat source's pad marked exposed or at least that large. A via touching a pour of its own net is a plane via; every other via is a routing via.",
+    "thermal_pad_min_area_mm2": 2,
+    "thermal_via_reach_mm": 1
+  },
+  "physical": {
+    "note": "Used where the board's stackup is silent; the report lists every value it assumed.",
+    "board_thickness_mm": 1.6,
+    "copper_um": 35,
+    "plating_um": 25
+  },
+  "class_currents_A": {
+    "note": "The current that stands for each current class in drop and temperature estimates: near the class's middle, not its ceiling.",
+    "under_0.5A": 0.25,
+    "0.5-2A": 1,
+    "2-5A": 3,
+    "over_5A": 8
+  },
+  "fab_profile": {
+    "note": "Fills any fab rule a board does not declare; the report names the profile when it does. Declared rules are always used as given.",
+    "name": "generic-fine",
+    "clearance_mm": 0.1,
+    "track_width_mm": 0.1,
+    "hole_to_copper_mm": 0.2,
+    "annular_ring_mm": 0.1,
+    "hole_to_hole_mm": 0.4,
+    "copper_to_edge_mm": 0.2
+  },
+  "categories": [
+    {
+      "id": "power_integrity",
+      "name": "Power integrity",
+      "weight": 20,
+      "parameters": {
+        "min_current_A": 0.5,
+        "note": "Rails and power paths whose current class reaches min_current_A are scored for drop."
+      },
+      "object_weights": {
+        "by": "current_class",
+        "weights": {
+          "signal": 1,
+          "under_0.5A": 1,
+          "0.5-2A": 2,
+          "2-5A": 3,
+          "over_5A": 4
+        },
+        "default": 1,
+        "times_confidence": true,
+        "note": "Object weight = importance by current class × intent confidence. Decoupling capacitors and heat-sensitive parts take the default."
+      },
+      "metrics": [
+        {
+          "id": "decap_path",
+          "name": "Decoupling path",
+          "unit": "mm",
+          "curve": [[0, 10], [3, 9.7], [8, 8.7], [15, 7.3], [30, 5.3], [60, 2], [100, 0]],
+          "note": "Copper path from a decoupling capacitor's rail pad to the IC it serves (that IC's pin on the rail nearest along the copper), plus from its ground pad back to that IC's nearest ground pin; vias count with their height, pours as straight lines. Intent names the IC: the nearest IC pin on the rail within 25 mm, unless a power transistor is nearer."
+        },
+        {
+          "id": "hot_loop_area",
+          "name": "Switching hot loop",
+          "unit": "mm²",
+          "curve": [[0, 10], [10, 9.5], [25, 8], [50, 6], [100, 3], [200, 0]],
+          "note": "Area enclosed by a buck's power input pin, its input capacitor and its ground pin, along the copper, projected onto the board. The capacitor making the shortest loop is taken. Boosts and controllers with external switches are not assessed yet."
+        },
+        {
+          "id": "rail_drop",
+          "name": "Rail drop",
+          "unit": "mV",
+          "curve": [[0, 10], [10, 9], [40, 7], [100, 4], [200, 1], [300, 0]],
+          "note": "Largest estimated drop from a source (regulator output, inductor, fuse, shunt, power FET, or an input connector) to a load at the class current, shared equally by the load parts and run along least-resistance paths."
+        }
+      ]
+    },
+    {
+      "id": "signal_integrity",
+      "name": "Signal integrity",
+      "weight": 20,
+      "parameters": {
+        "sample_step_mm": 0.5,
+        "return_via_cap_mm": 20,
+        "coupled_gap_mm": 0.3,
+        "neck_reach_mm": 1,
+        "location_spread_mm": 1,
+        "note": "Track length is measured in steps of sample_step_mm. A pair's tracks are coupled within coupled_gap_mm or two track widths of each other, edge to edge. Width changes within neck_reach_mm of a pad of the net are neck-downs and are not counted."
+      },
+      "object_weights": {
+        "by": "net_role",
+        "weights": {
+          "diff_pair": 3,
+          "clock": 2,
+          "high_speed": 2
+        },
+        "default": 1,
+        "times_confidence": true,
+        "note": "Object weight = importance by net role × intent confidence. A differential pair is one object holding both nets."
+      },
+      "metrics": [
+        {
+          "id": "unreferenced",
+          "name": "Unreferenced length",
+          "unit": "mm",
+          "curve": [[0, 10], [1, 9.5], [3, 9], [10, 7.8], [30, 6], [60, 4], [120, 1.5], [200, 0]],
+          "note": "Track length with no ground or power pour on a copper layer next to it: over a plane gap or with no plane at all."
+        },
+        {
+          "id": "return_via",
+          "name": "Return via",
+          "unit": "mm",
+          "curve": [[0, 10], [1, 9.5], [3, 8.5], [5, 7.5], [8, 6], [12, 4], [20, 1.5]],
+          "note": "For layer changes whose layers share no plane next to both, the distance to the nearest ground via or ground through-hole pad; the worst via of the object."
+        },
+        {
+          "id": "skew",
+          "name": "Pair skew",
+          "unit": "mm",
+          "curve": [[0, 10], [0.5, 9.5], [1.5, 8.5], [4, 7], [8, 5], [15, 2], [25, 0]],
+          "note": "Difference in routed track length between the two nets of a pair."
+        },
+        {
+          "id": "uncoupled",
+          "name": "Uncoupled length",
+          "unit": "mm",
+          "curve": [[0, 10], [2, 9.3], [5, 8.5], [10, 7.5], [25, 6], [50, 3.5], [100, 1], [150, 0]],
+          "note": "Length of a pair net with no partner track beside it on the same layer; the larger of the two nets."
+        },
+        {
+          "id": "stub",
+          "name": "Stub length",
+          "unit": "mm",
+          "curve": [[0, 10], [1, 9.3], [3, 8], [6, 6.5], [12, 4.5], [25, 1.5], [40, 0]],
+          "note": "The longest branch from the path between the net's two farthest pads to another pad, or the longest via barrel beyond the layers the net uses, whichever is longer. Nets of two pads with no vias have none."
+        },
+        {
+          "id": "width_changes",
+          "name": "Width changes",
+          "unit": "count",
+          "curve": [[0, 10], [1, 9], [2, 8], [4, 6.5], [8, 4], [16, 1], [24, 0]],
+          "note": "Points where tracks of the net meet on one layer with different widths, more than neck_reach_mm from the net's pads."
+        }
+      ]
+    },
+    {
+      "id": "thermal",
+      "name": "Thermal",
+      "weight": 15,
+      "parameters": {
+        "min_current_A": 0.5,
+        "spread_radius_mm": 10,
+        "raster_step_mm": 0.25,
+        "via_group_radius_mm": 1.5,
+        "copper_mm2_under_0.5A": 20,
+        "copper_mm2_0.5-2A": 50,
+        "copper_mm2_2-5A": 150,
+        "copper_mm2_over_5A": 300,
+        "vias_W_per_K_under_0.5A": 0.005,
+        "vias_W_per_K_0.5-2A": 0.01,
+        "vias_W_per_K_2-5A": 0.02,
+        "vias_W_per_K_over_5A": 0.04,
+        "note": "A heat source's class is its own current class, else the largest of the nets on its pads. Copper counts within spread_radius_mm of a hot pad, joined to it, on its layers and those its thermal vias reach, sampled every raster_step_mm. Targets are per class. Vias within via_group_radius_mm joining the same layers share current. Spacing and distance count heat sources of min_current_A and up."
+      },
+      "object_weights": {
+        "by": "current_class",
+        "weights": {
+          "signal": 1,
+          "under_0.5A": 1,
+          "0.5-2A": 2,
+          "2-5A": 3,
+          "over_5A": 4
+        },
+        "default": 1,
+        "times_confidence": true,
+        "note": "Object weight = importance by current class × intent confidence. Decoupling capacitors and heat-sensitive parts take the default."
+      },
+      "metrics": [
+        {
+          "id": "hot_pad_copper",
+          "name": "Copper at hot pads",
+          "unit": "of target",
+          "curve": [[0, 0], [0.25, 3], [0.5, 6], [1, 9], [1.5, 10]],
+          "note": "Copper area tied to a heat source's hot pads within the spread radius, over the target for its class."
+        },
+        {
+          "id": "thermal_vias",
+          "name": "Thermal vias",
+          "unit": "of target",
+          "curve": [[0, 1], [0.25, 4], [0.5, 6.5], [1, 9], [1.5, 10]],
+          "note": "Thermal conductance of the vias in or beside a hot pad, over the target for the part's class; measured on surface-mount parts with three or more pads whose own layer holds less copper than the copper target."
+        },
+        {
+          "id": "temperature_rise",
+          "name": "Track and via temperature rise",
+          "unit": "°C",
+          "curve": [[0, 10], [10, 9], [20, 7], [40, 4], [80, 1], [120, 0]],
+          "note": "Hottest track run or via on a power net's current paths, at the current each carries in the drop estimate. Track runs: IPC-2221, capped by conduction along the run to the copper at its ends, so short necks into pads stay cool. Vias: IPC-2221 on the barrel, as via current calculators do."
+        },
+        {
+          "id": "heat_spacing",
+          "name": "Room between heat sources",
+          "unit": "mm",
+          "curve": [[0, 5], [1, 6], [2, 7], [3, 8], [5, 9], [8, 10]],
+          "note": "Gap between a heat source's copper and the nearest other heat source's."
+        },
+        {
+          "id": "heat_distance",
+          "name": "Heat-sensitive part distance",
+          "unit": "mm",
+          "curve": [[0, 2], [2, 4], [5, 6.5], [10, 8.5], [20, 10]],
+          "note": "Gap between a heat-sensitive part's copper and the nearest heat source's."
+        }
+      ]
+    },
+    {
+      "id": "placement",
+      "name": "Placement",
+      "weight": 15,
+      "parameters": {
+        "congestion_cell_mm": 2.5,
+        "cluster_neighbours": 5,
+        "plane_coverage": 0.6,
+        "note": "Congestion uses square cells of congestion_cell_mm; a layer with pours over plane_coverage of the board and under 10% of the track length is a plane, not a routing layer. Sheet clustering looks at each part's cluster_neighbours nearest parts."
+      },
+      "object_weights": {
+        "by": "object_type",
+        "weights": {
+          "crossings": 4,
+          "congestion": 2,
+          "sheet": 2,
+          "connector": 1,
+          "crystal": 1
+        },
+        "default": 1,
+        "times_confidence": false,
+        "note": "Importance of each object type; the evaluator splits it among the objects of the type (a part gets 1 / parts, a sheet its share of the parts)."
+      },
+      "metrics": [
+        {
+          "id": "crossings",
+          "name": "Ratsnest crossings",
+          "unit": "per connection",
+          "curve": [[0, 10], [1, 9], [3, 8], [6, 7], [14, 5.5], [25, 3.5], [50, 1], [80, 0]],
+          "note": "A part's ratsnest lines (minimum spanning tree of each net's pads, ground and power rails left out) crossing lines of other nets, per line."
+        },
+        {
+          "id": "congestion",
+          "name": "Congestion",
+          "unit": "× capacity",
+          "curve": [[0, 10], [0.3, 9.5], [0.5, 8.5], [0.75, 7], [1, 5], [1.5, 2], [2, 0]],
+          "note": "95th percentile over the board's cells of routing demand (each net's estimated length spread over the box of its pads) over capacity (routing layers × cell area / preferred track pitch)."
+        },
+        {
+          "id": "clustering",
+          "name": "Sheet clustering",
+          "unit": "%",
+          "curve": [[0, 1], [20, 3], [40, 5.5], [60, 7.5], [80, 9], [100, 10]],
+          "note": "For each part of a schematic sheet, the share of its nearest parts on the same sheet, averaged over the sheet. Connectors, test points and decoupling capacitors are left out. Boards with fewer than two sheets of three parts are not assessed."
+        },
+        {
+          "id": "edge_distance",
+          "name": "Connector to edge",
+          "unit": "mm",
+          "curve": [[0, 10], [2, 9.5], [5, 8.5], [10, 7.5], [20, 6.5], [30, 5.8], [50, 3.5], [80, 0]],
+          "note": "Distance from a connector's pads to the nearest board edge."
+        },
+        {
+          "id": "crystal_distance",
+          "name": "Crystal to IC",
+          "unit": "mm",
+          "curve": [[0, 10], [3, 9.5], [5, 8.5], [10, 6.5], [20, 3.5], [40, 0]],
+          "note": "Straight distance from a crystal's pads, or an oscillator's output, to the IC pin on the same net (or across a series resistor); the farther pad counts."
+        }
+      ]
+    },
+    {
+      "id": "dfm_margin",
+      "name": "DFM margin",
+      "weight": 15,
+      "parameters": {
+        "sample_step_mm": 0.5,
+        "ratio_cap": 4,
+        "near_rule_ratio": 1.1,
+        "location_spread_mm": 1,
+        "note": "Track length and the board edge are measured in steps of sample_step_mm. Plane and thermal vias are left out of the annular ring: copper of their own net surrounds them. Values are the measured size over the rule, capped at ratio_cap; near the rule means below near_rule_ratio."
+      },
+      "object_weights": {
+        "by": "object_type",
+        "weights": {
+          "clearance": 3,
+          "pour_clearance": 2,
+          "track_width": 2,
+          "annular_ring": 1,
+          "hole_to_copper": 1,
+          "hole_to_hole": 1,
+          "copper_to_edge": 1,
+          "copper_balance": 1
+        },
+        "default": 1,
+        "times_confidence": false,
+        "note": "One object per fab rule, and one per mirrored layer pair for copper balance."
+      },
+      "metrics": [
+        {
+          "id": "slack_p5",
+          "name": "Tightest 5%",
+          "unit": "×",
+          "curve": [[0.8, 0], [0.9, 2.5], [1, 5], [1.1, 6.5], [1.25, 8], [1.5, 9.3], [2, 10]],
+          "note": "The 5th percentile of measured size over the rule: track length for clearance and width, holes for ring, hole spacing and hole to copper, board edge for copper to edge."
+        },
+        {
+          "id": "near_rule",
+          "name": "Near the rule",
+          "unit": "%",
+          "weight": 0.5,
+          "curve": [[0, 10], [1, 9.5], [5, 8.5], [10, 7.5], [20, 6], [40, 4], [70, 2], [100, 1]],
+          "note": "Share of the same population within 10% of the rule. Half weight: copper that passes the rule but sits near it is a small fab risk, already shown by the tightest 5%."
+        },
+        {
+          "id": "margin",
+          "name": "Typical margin",
+          "unit": "×",
+          "curve": [[1, 5], [1.25, 7], [1.5, 8.3], [2, 9.5], [3, 10]],
+          "note": "Clearance and track width only: the median size over the rule, so copper kept wider and further apart than the rule asks scores higher."
+        },
+        {
+          "id": "copper_balance",
+          "name": "Copper balance",
+          "unit": "%",
+          "curve": [[0, 2], [15, 5], [30, 6.5], [50, 7.8], [75, 9], [90, 9.7], [100, 10]],
+          "note": "Copper area of the lighter layer of a mirrored pair as a share of the heavier: pours, tracks, pads and via lands."
+        }
+      ]
+    },
+    {
+      "id": "routing_economy",
+      "name": "Routing economy",
+      "weight": 10,
+      "parameters": {
+        "min_estimate_mm": 1,
+        "note": "Nets whose estimated length is below min_estimate_mm are too short for a meaningful detour ratio."
+      },
+      "metrics": [
+        {
+          "id": "detour",
+          "name": "Detour ratio",
+          "unit": "ratio",
+          "curve": [[1, 10], [1.2, 8], [1.55, 5], [2.1, 3], [3, 0.5], [4, 0]],
+          "note": "Routed track length over an octilinear minimum spanning tree of the net's pads. Fully routed nets without pours only."
+        },
+        {
+          "id": "excess_vias",
+          "name": "Routing vias beyond the minimum",
+          "unit": "vias per connection",
+          "curve": [[0, 10], [1, 8.5], [2, 7], [3, 5], [5, 1.5], [6, 0]],
+          "note": "Routing vias (thermal and plane vias excluded) minus the layer changes the pads force, per connection. Two per connection (a dive to an inner layer and back) scores 7."
+        }
+      ]
+    },
+    {
+      "id": "craft",
+      "name": "Craft",
+      "weight": 5,
+      "parameters": {
+        "angle_tolerance_deg": 1,
+        "off_45_min_length_mm": 0.1,
+        "jog_max_offset_widths": 1,
+        "jog_max_length_widths": 5,
+        "pad_entry_off_centre": 0.25,
+        "pad_long_aspect": 1.1,
+        "pad_row_min": 3,
+        "short_end_min_pads": 3,
+        "pad_exit_tolerance_deg": 10,
+        "note": "Geometry inside pad copper is ignored. pad_entry_off_centre is the allowed offset of a track's centre line from the pad centre, as a fraction of the pad's width across the exit. A pad is elongated when its length is at least pad_long_aspect times its width. Parts with at least short_end_min_pads electrical pads must be left out of a pad's short end, within pad_exit_tolerance_deg of its long axis; parts with fewer may be left in any direction. A row is at least pad_row_min pads of one part, alike in size and orientation, side by side; its first and last pads may be left in any direction."
+      },
+      "metrics": [
+        {
+          "id": "acute_angles",
+          "name": "Acute angles",
+          "unit": "corners",
+          "curve": [[0, 10], [1, 6.5], [3, 4], [8, 1], [15, 0]],
+          "note": "Corners between track segments sharing an end, with an inside angle under 90°: acid traps."
+        },
+        {
+          "id": "off_45",
+          "name": "Off-45° track",
+          "unit": "fraction of length",
+          "curve": [[0, 10], [0.05, 8], [0.2, 5], [0.5, 2], [1, 0]],
+          "note": "Share of straight track length not at a multiple of 45°. Arcs are exempt."
+        },
+        {
+          "id": "jogs",
+          "name": "Needless jogs",
+          "unit": "jogs",
+          "curve": [[0, 10], [1, 8], [2, 7], [5, 4], [10, 1], [15, 0]],
+          "note": "A short sideways step between two parallel runs offset by less than jog_max_offset_widths track widths, so the runs overlap: snapping debris rather than a deliberate shift."
+        },
+        {
+          "id": "pad_entries",
+          "name": "Pad exits off the short end or off-centre",
+          "unit": "fraction of entries",
+          "curve": [[0, 10], [0.25, 8], [0.5, 6], [1, 2.5]],
+          "note": "On parts with three or more pads, a track must leave an elongated pad along its long axis, out of a short end, and a square pad along one of its axes. Two-pad parts, round pads and the first and last pad of a row may be left in any direction. Tracks off a pad's centre line count on every pad."
+        },
+        {
+          "id": "dangling",
+          "name": "Dangling stubs",
+          "unit": "ends",
+          "curve": [[0, 10], [1, 4], [3, 0]],
+          "note": "Track ends that touch no pad, via, pour or other track of their net."
+        }
+      ]
+    }
+  ]
+}
