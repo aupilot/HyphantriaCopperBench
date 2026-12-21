@@ -1,0 +1,558 @@
+board:
+  layers:
+    - "T.Cu"
+    - "B.Cu"
+    - "T.Mask"
+    - "B.Mask"
+    - "T.Silk"
+    - "B.Silk"
+    - "Edge.Cuts"
+  outline:
+    boundary:
+      -
+        x: "0mm"
+        y: "0mm"
+      -
+        x: "20mm"
+        y: "0mm"
+      -
+        x: "20mm"
+        y: "20mm"
+      -
+        x: "0mm"
+        y: "20mm"
+    id: "poly_board_outline"
+    layer: "Edge.Cuts"
+format: "eda-pcb"
+placements:
+  -
+    component_id: "cmp_23BBE4E3270A419CAAE8A1C85D79BCEE"
+    footprint_id: "fp_standard_capacitor_0603"
+    is_locked: false
+    position:
+      x: "16.2mm"
+      y: "14.65mm"
+    rotation_degrees: 90
+    side: "top"
+  -
+    component_id: "cmp_2A8EAB65208B49E3B6366356C791EBC0"
+    footprint_id: "fp_10174523revaheaderra25mmpitch05pin_1-5"
+    is_locked: false
+    position:
+      x: "3.9mm"
+      y: "9.8mm"
+    rotation_degrees: 90
+    side: "top"
+  -
+    component_id: "cmp_73586E24F1C44C6C85B0705C2B1A0332"
+    footprint_id: "fp_standard_capacitor_0603"
+    is_locked: false
+    position:
+      x: "16.2mm"
+      y: "10.35mm"
+    rotation_degrees: 90
+    side: "top"
+  -
+    component_id: "cmp_93C2BCF793C94786A2C7186DB58D0DF5"
+    footprint_id: "fp_standard_0805"
+    is_locked: false
+    position:
+      x: "7.85mm"
+      y: "12.3mm"
+    reference_label_offset:
+      x: "-2.45034083162918mm"
+      y: "-0.756612133605998mm"
+    reference_label_rotation_degrees: 90
+    rotation_degrees: 270
+    side: "top"
+  -
+    component_id: "cmp_B3041667679342EBA87AEBBF3A1442CD"
+    footprint_id: "fp_sil0008c_1-9"
+    is_locked: false
+    position:
+      x: "12.15mm"
+      y: "12.1mm"
+    reference_label_offset:
+      x: "-2.6568166325835mm"
+      y: "-2.32672119972733mm"
+    reference_label_rotation_degrees: 90
+    rotation_degrees: 270
+    side: "top"
+  -
+    component_id: "cmp_BFBA11DD261042F380C4E2326337987C"
+    footprint_id: "fp_standard_capacitor_0603"
+    is_locked: false
+    position:
+      x: "12.45mm"
+      y: "8.15mm"
+    reference_label_offset:
+      x: "2.19795501022495mm"
+      y: "-1.35034083162918mm"
+    reference_label_rotation_degrees: 180
+    rotation_degrees: 180
+    side: "top"
+polygons:
+  -
+    automatic: true
+    boundary:
+      -
+        x: "0mm"
+        y: "0mm"
+      -
+        x: "20mm"
+        y: "0mm"
+      -
+        x: "20mm"
+        y: "20mm"
+      -
+        x: "0mm"
+        y: "20mm"
+    id: "poly_BE2AB236EDA7496FA7DE52F09668D452"
+    layer: "T.Cu"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+  -
+    automatic: true
+    boundary:
+      -
+        x: "0mm"
+        y: "0mm"
+      -
+        x: "20mm"
+        y: "0mm"
+      -
+        x: "20mm"
+        y: "20mm"
+      -
+        x: "0mm"
+        y: "20mm"
+    id: "poly_AF426B9E8D4D4C51A720F8FF3D2F485F"
+    layer: "B.Cu"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+tracks:
+  -
+    id: "track_14248EFEB00B48F690B48AC60B818635"
+    layer: "T.Cu"
+    net_id: "net_EAE6B3FD19594C85A2DBF82257A2176A"
+    points:
+      -
+        x: "11.175mm"
+        y: "13.2mm"
+      -
+        x: "11.175mm"
+        y: "14.1mm"
+    width: "0.45mm"
+  -
+    id: "track_1E7E04A0837544B1A19900ADB4ECB51B"
+    layer: "T.Cu"
+    net_id: "net_79325F350CDC4EC0ABFF44DAE8F80664"
+    points:
+      -
+        x: "16.2mm"
+        y: "13.875mm"
+      -
+        x: "16.2mm"
+        y: "13.775mm"
+      -
+        x: "15.875mm"
+        y: "13.45mm"
+      -
+        x: "15.875mm"
+        y: "11.55mm"
+      -
+        x: "16.2mm"
+        y: "11.225mm"
+      -
+        x: "16.2mm"
+        y: "11.125mm"
+    width: "0.25mm"
+  -
+    id: "track_2B9189207BD9411499E75FD09201F742"
+    layer: "T.Cu"
+    net_id: "net_EAE6B3FD19594C85A2DBF82257A2176A"
+    points:
+      -
+        x: "11.825mm"
+        y: "13.95mm"
+      -
+        x: "8.825mm"
+        y: "13.95mm"
+      -
+        x: "8.525mm"
+        y: "13.65mm"
+      -
+        x: "7.85mm"
+        y: "13.25mm"
+    width: "0.55mm"
+  -
+    id: "track_343B76766C4E4E4ABCB81FCE2008CD39"
+    layer: "B.Cu"
+    net_id: "net_79325F350CDC4EC0ABFF44DAE8F80664"
+    points:
+      -
+        x: "12.575mm"
+        y: "10.4mm"
+      -
+        x: "13.875mm"
+        y: "10.4mm"
+    width: "0.25mm"
+  -
+    id: "track_47DBDC6F1E894916B9055000AC109A2A"
+    layer: "T.Cu"
+    net_id: "net_DA917CD3922D489F87CB2755C4A9E9A5"
+    points:
+      -
+        x: "16.2mm"
+        y: "9.575mm"
+      -
+        x: "15.725mm"
+        y: "9.35mm"
+      -
+        x: "14.875mm"
+        y: "8.5mm"
+      -
+        x: "13.625mm"
+        y: "8.5mm"
+      -
+        x: "13.225mm"
+        y: "8.15mm"
+    width: "0.25mm"
+  -
+    id: "track_4E9E575F5FCF404CAFDC12B3C0AAC750"
+    layer: "T.Cu"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    points:
+      -
+        x: "7.85mm"
+        y: "11.35mm"
+      -
+        x: "8.025mm"
+        y: "11.35mm"
+      -
+        x: "8.675mm"
+        y: "12mm"
+    width: "0.5mm"
+  -
+    id: "track_4EE3977061CA4FD18EBBB7CB08D7B645"
+    layer: "T.Cu"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    points:
+      -
+        x: "11.175mm"
+        y: "8.15mm"
+      -
+        x: "11.175mm"
+        y: "8.3mm"
+      -
+        x: "10.875mm"
+        y: "8.6mm"
+      -
+        x: "10.875mm"
+        y: "8.9mm"
+    width: "0.437132mm"
+  -
+    id: "track_68AA19A66F8545D398D20F0D12C8C589"
+    layer: "T.Cu"
+    net_id: "net_DA917CD3922D489F87CB2755C4A9E9A5"
+    points:
+      -
+        x: "13.125mm"
+        y: "11mm"
+      -
+        x: "13.125mm"
+        y: "10.25mm"
+      -
+        x: "13.225mm"
+        y: "10.15mm"
+      -
+        x: "13.225mm"
+        y: "10.053125mm"
+    width: "0.2mm"
+  -
+    id: "track_7FEF804F4CA543F9903E7964D48DD879"
+    layer: "T.Cu"
+    net_id: "net_DA917CD3922D489F87CB2755C4A9E9A5"
+    points:
+      -
+        x: "12.235811mm"
+        y: "7.010811mm"
+      -
+        x: "12.925mm"
+        y: "7.7mm"
+      -
+        x: "13.225mm"
+        y: "8.15mm"
+    width: "0.85mm"
+  -
+    id: "track_81C8086C59204F2D81ACD15B566E9714"
+    layer: "T.Cu"
+    net_id: "net_EAE6B3FD19594C85A2DBF82257A2176A"
+    points:
+      -
+        x: "13.125mm"
+        y: "13.2mm"
+      -
+        x: "13.125mm"
+        y: "13.75mm"
+      -
+        x: "12.925mm"
+        y: "13.95mm"
+      -
+        x: "11.825mm"
+        y: "13.95mm"
+      -
+        x: "11.825mm"
+        y: "13.2mm"
+    width: "0.25mm"
+  -
+    id: "track_8C011AA8B7AD41068ECB91A6A0543881"
+    layer: "T.Cu"
+    net_id: "net_DA917CD3922D489F87CB2755C4A9E9A5"
+    points:
+      -
+        x: "13.225mm"
+        y: "10.053125mm"
+      -
+        x: "13.225mm"
+        y: "8.15mm"
+    width: "0.6mm"
+  -
+    id: "track_8EA9DA9D4A8642D581197CE6EC0197BA"
+    layer: "T.Cu"
+    net_id: "net_79325F350CDC4EC0ABFF44DAE8F80664"
+    points:
+      -
+        x: "13.875mm"
+        y: "10.4mm"
+      -
+        x: "15.225mm"
+        y: "10.4mm"
+      -
+        x: "15.95mm"
+        y: "11.125mm"
+      -
+        x: "16.2mm"
+        y: "11.125mm"
+    width: "0.25mm"
+  -
+    id: "track_9E5E76ADC8E749FAB222FCBB2D00D685"
+    layer: "T.Cu"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    points:
+      -
+        x: "11.175mm"
+        y: "11mm"
+      -
+        x: "10.475mm"
+        y: "11mm"
+    width: "0.15mm"
+  -
+    id: "track_AF753E04F3054671B15621C6F4DA7D7B"
+    layer: "T.Cu"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    points:
+      -
+        x: "11.825mm"
+        y: "11mm"
+      -
+        x: "11.825mm"
+        y: "10.25mm"
+      -
+        x: "11.875mm"
+        y: "10.2mm"
+    width: "0.4mm"
+  -
+    id: "track_B144971C1A5D493F85663A533776C758"
+    layer: "T.Cu"
+    net_id: "net_79325F350CDC4EC0ABFF44DAE8F80664"
+    points:
+      -
+        x: "12.475mm"
+        y: "11mm"
+      -
+        x: "12.475mm"
+        y: "10.45mm"
+      -
+        x: "12.525mm"
+        y: "10.45mm"
+      -
+        x: "12.575mm"
+        y: "10.4mm"
+    width: "0.25mm"
+  -
+    id: "track_B53E7488BC54408988304CC9BD7BBA24"
+    layer: "T.Cu"
+    net_id: "net_DA917CD3922D489F87CB2755C4A9E9A5"
+    points:
+      -
+        x: "3.9mm"
+        y: "4.8mm"
+      -
+        x: "4.725mm"
+        y: "5.15mm"
+      -
+        x: "10.375mm"
+        y: "5.15mm"
+      -
+        x: "12.235811mm"
+        y: "7.010811mm"
+    width: "1.1mm"
+  -
+    id: "track_B5454037AA2B4EDA884F0775C407576A"
+    layer: "T.Cu"
+    net_id: "net_EAE6B3FD19594C85A2DBF82257A2176A"
+    points:
+      -
+        x: "11.825mm"
+        y: "13.2mm"
+      -
+        x: "11.825mm"
+        y: "13.95mm"
+    width: "0.45mm"
+  -
+    id: "track_B56F3CF93B184D14A49BBB75B59B319A"
+    layer: "T.Cu"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    points:
+      -
+        x: "16.2mm"
+        y: "15.425mm"
+      -
+        x: "16.4mm"
+        y: "15.425mm"
+      -
+        x: "16.625mm"
+        y: "15.65mm"
+      -
+        x: "16.725mm"
+        y: "15.65mm"
+    width: "0.3mm"
+  -
+    id: "track_F10E32010F754D799DE6C1668E470A48"
+    layer: "T.Cu"
+    net_id: "net_EAE6B3FD19594C85A2DBF82257A2176A"
+    points:
+      -
+        x: "3.9mm"
+        y: "14.8mm"
+      -
+        x: "4.725mm"
+        y: "14.45mm"
+      -
+        x: "5.525mm"
+        y: "13.65mm"
+      -
+        x: "7.175mm"
+        y: "13.65mm"
+      -
+        x: "7.85mm"
+        y: "13.25mm"
+    width: "0.95mm"
+  -
+    id: "track_bridgeA7269D4ECCE7DA04"
+    layer: "T.Cu"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    pad_bridge:
+      component_id: "cmp_BFBA11DD261042F380C4E2326337987C"
+      pad_id: "2"
+      source_track_id: "track_4EE3977061CA4FD18EBBB7CB08D7B645"
+    points:
+      -
+        x: "11.675mm"
+        y: "8.15mm"
+      -
+        x: "11.175mm"
+        y: "8.15mm"
+    width: "0.437132mm"
+version: "0.1"
+vias:
+  -
+    id: "via_0FC9161D93BD44BAB7D56FC152512687"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    padstack:
+      diameter: "0.55mm"
+      drill: "0.25mm"
+      id: "viatype_89AB0EBD7C964D19A5795D9EE9144A8A"
+      tented_bottom: true
+      tented_top: true
+    position:
+      x: "8.675mm"
+      y: "12mm"
+    type_id: "viatype_89AB0EBD7C964D19A5795D9EE9144A8A"
+  -
+    id: "via_3D56F2DCFDB442F9AA96DE21751249AF"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    padstack:
+      diameter: "0.55mm"
+      drill: "0.25mm"
+      id: "viatype_89AB0EBD7C964D19A5795D9EE9144A8A"
+      tented_bottom: true
+      tented_top: true
+    position:
+      x: "10.475mm"
+      y: "11mm"
+    type_id: "viatype_89AB0EBD7C964D19A5795D9EE9144A8A"
+  -
+    id: "via_62692831AD534713936E7D4D300EC3EE"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    padstack:
+      diameter: "0.55mm"
+      drill: "0.25mm"
+      id: "viatype_89AB0EBD7C964D19A5795D9EE9144A8A"
+      tented_bottom: true
+      tented_top: true
+    position:
+      x: "11.875mm"
+      y: "10.2mm"
+    type_id: "viatype_89AB0EBD7C964D19A5795D9EE9144A8A"
+  -
+    id: "via_63222FFCB3DA4205ABBDBAB7C0CD3F2C"
+    net_id: "net_79325F350CDC4EC0ABFF44DAE8F80664"
+    padstack:
+      diameter: "0.55mm"
+      drill: "0.25mm"
+      id: "viatype_89AB0EBD7C964D19A5795D9EE9144A8A"
+      tented_bottom: true
+      tented_top: true
+    position:
+      x: "12.575mm"
+      y: "10.4mm"
+    type_id: "viatype_89AB0EBD7C964D19A5795D9EE9144A8A"
+  -
+    id: "via_A2EF0FCA5E3241BDBA83412C47AF8D59"
+    net_id: "net_79325F350CDC4EC0ABFF44DAE8F80664"
+    padstack:
+      diameter: "0.55mm"
+      drill: "0.25mm"
+      id: "viatype_89AB0EBD7C964D19A5795D9EE9144A8A"
+      tented_bottom: true
+      tented_top: true
+    position:
+      x: "13.875mm"
+      y: "10.4mm"
+    type_id: "viatype_89AB0EBD7C964D19A5795D9EE9144A8A"
+  -
+    id: "via_D97D9635B2CE42D4BDD4D19BFF017764"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    padstack:
+      diameter: "0.55mm"
+      drill: "0.25mm"
+      id: "viatype_89AB0EBD7C964D19A5795D9EE9144A8A"
+      tented_bottom: true
+      tented_top: true
+    position:
+      x: "16.975mm"
+      y: "15.6mm"
+    type_id: "viatype_89AB0EBD7C964D19A5795D9EE9144A8A"
+  -
+    id: "via_E0BC43363E2F4350BEED9FA5D441F39D"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    padstack:
+      diameter: "0.55mm"
+      drill: "0.25mm"
+      id: "viatype_89AB0EBD7C964D19A5795D9EE9144A8A"
+      tented_bottom: true
+      tented_top: true
+    position:
+      x: "10.875mm"
+      y: "8.9mm"
+    type_id: "viatype_89AB0EBD7C964D19A5795D9EE9144A8A"

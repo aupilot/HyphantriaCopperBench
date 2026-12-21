@@ -1,0 +1,786 @@
+devices:
+  -
+    id: "dev_007871FB9E69469783D76F4673EBB7E0"
+    layout_guidance:
+      arrangement:
+        -
+          bottom: false
+          part:
+            part_class: "capacitor"
+            ports:
+              - "VIN"
+              - "GND"
+          rotation_degrees: 0
+          x: "0.1mm"
+          y: "-3.1mm"
+        -
+          bottom: false
+          part:
+            part_class: "capacitor"
+            ports:
+              - "VOUT"
+              - "GND"
+          rotation_degrees: 90
+          x: "3.2mm"
+          y: "0mm"
+        -
+          bottom: false
+          part:
+            part_class: "resistor"
+            ports:
+              - "VOUT"
+              - "FB"
+          rotation_degrees: 90
+          x: "0.8mm"
+          y: "3.2mm"
+        -
+          bottom: false
+          part:
+            part_class: "resistor"
+            ports:
+              - "FB"
+              - "GND"
+          rotation_degrees: 90
+          x: "-0.7mm"
+          y: "3.2mm"
+      notes:
+        - "Place all components as close as possible to the IC."
+        - "Use wide, short traces for the main current paths to reduce parasitic inductance and resistance."
+        - "Connect the exposed thermal pad (EP) to bottom or internal ground planes using vias to improve heat dissipation."
+        - "Use the recommended land pattern with solder-mask-defined (SMD) pads to keep pad sizes uniform and avoid pulling the device during reflow."
+        - "Derate output current at high ambient temperature or high output power, and keep the module temperature below 125 °C."
+        - "Figure 30 shows C1 (input capacitor), C2 (output capacitor), R1 (VOUT-to-FB resistor), and R2 (FB-to-GND resistor). Coordinates are approximate, estimated from the outlined 35 mm² solution area."
+      pages:
+        - 16
+      rules:
+        -
+          kind: "near"
+          page: 16
+          part:
+            part_class: "capacitor"
+            ports:
+              - "VIN"
+              - "GND"
+          strength: "strongly_recommended"
+          target_ports:
+            - "VIN"
+            - "GND"
+          text: "Place the input capacitor closest to VIN and GND."
+      source: "663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859"
+      status: "extracted"
+      vocabulary_version: 1
+    local_symbol: true
+    name: "TPS82084"
+    symbol:
+      graphics:
+        -
+          end:
+            x: 60
+            y: 60
+          id: "body"
+          kind: "rectangle"
+          start:
+            x: -60
+            y: -140
+      pins:
+        -
+          body:
+            x: -60
+            y: -80
+          label:
+            x: -50
+            y: -87
+          port_id: "EN"
+          terminal:
+            x: -80
+            y: -80
+        -
+          body:
+            x: -60
+            y: 40
+          label:
+            x: -54.9501953125
+            y: 34.4501953125
+          port_id: "EP"
+          terminal:
+            x: -80
+            y: 40
+        -
+          body:
+            x: 60
+            y: 40
+          label:
+            x: 36
+            y: 33
+          port_id: "FB"
+          terminal:
+            x: 80
+            y: 40
+        -
+          body:
+            x: -60
+            y: 20
+          label:
+            x: -50
+            y: 13
+          port_id: "GND"
+          terminal:
+            x: -80
+            y: 20
+        -
+          body:
+            x: 60
+            y: -40
+          label:
+            x: 36
+            y: -47
+          port_id: "PG"
+          terminal:
+            x: 80
+            y: -40
+        -
+          body:
+            x: -60
+            y: -120
+          label:
+            x: -50
+            y: -127
+          port_id: "VIN"
+          terminal:
+            x: -80
+            y: -120
+        -
+          body:
+            x: 60
+            y: -120
+          label:
+            x: 22
+            y: -127
+          port_id: "VOUT"
+          terminal:
+            x: 80
+            y: -120
+    type: "ic"
+    units:
+      -
+        id: "main"
+        ports:
+          -
+            datasheet_type:
+              code: "I"
+            electrical_type: "input"
+            id: "EN"
+            name: "EN"
+          -
+            electrical_type: "power_ground"
+            id: "EP"
+            layout_note: "Solder the exposed thermal pad to the PCB and connect it to GND."
+            name: "PAD"
+          -
+            datasheet_type:
+              code: "I"
+            electrical_type: "analog_input"
+            id: "FB"
+            name: "FB"
+          -
+            electrical_type: "power_ground"
+            id: "GND"
+            name: "GND"
+          -
+            datasheet_type:
+              code: "O"
+            electrical_type: "open_drain"
+            id: "PG"
+            name: "PG"
+          -
+            datasheet_type:
+              code: "PWR"
+            electrical_type: "power_input"
+            id: "VIN"
+            name: "VIN"
+          -
+            datasheet_type:
+              code: "PWR"
+            electrical_type: "power_output"
+            id: "VOUT"
+            name: "VOUT"
+    version: 4
+  -
+    id: "dev_0876866F8D414E4DA7F36F31CEDBA0EB"
+    name: "GCJ21BR71A106KE01L capacitor"
+    type: "capacitor"
+    units:
+      -
+        id: "main"
+        ports:
+          -
+            electrical_type: "passive"
+            id: "1"
+            name: "1"
+          -
+            electrical_type: "passive"
+            id: "2"
+            name: "2"
+    version: 1
+  -
+    id: "dev_1C13511269C540FC9E391E0B60390DE0"
+    name: "10174523-050000LF 5-position"
+    symbol:
+      graphics:
+        -
+          end:
+            x: 40
+            y: 120
+          id: "body"
+          kind: "rectangle"
+          start:
+            x: -40
+            y: -120
+      pins:
+        -
+          body:
+            x: -40
+            y: -80
+          label:
+            x: -30
+            y: -87
+          port_id: "1"
+          terminal:
+            x: -60
+            y: -80
+        -
+          body:
+            x: -40
+            y: -40
+          label:
+            x: -30
+            y: -47
+          port_id: "2"
+          terminal:
+            x: -60
+            y: -40
+        -
+          body:
+            x: -40
+            y: 0
+          label:
+            x: -30
+            y: -7
+          port_id: "3"
+          terminal:
+            x: -60
+            y: 0
+        -
+          body:
+            x: -40
+            y: 40
+          label:
+            x: -30
+            y: 33
+          port_id: "4"
+          terminal:
+            x: -60
+            y: 40
+        -
+          body:
+            x: -40
+            y: 80
+          label:
+            x: -30
+            y: 73
+          port_id: "5"
+          terminal:
+            x: -60
+            y: 80
+    type: "connector"
+    units:
+      -
+        id: "main"
+        ports:
+          -
+            electrical_type: "passive"
+            id: "1"
+            name: "1"
+          -
+            electrical_type: "passive"
+            id: "2"
+            name: "2"
+          -
+            electrical_type: "passive"
+            id: "3"
+            name: "3"
+          -
+            electrical_type: "passive"
+            id: "4"
+            name: "4"
+          -
+            electrical_type: "passive"
+            id: "5"
+            name: "5"
+    version: 1
+  -
+    id: "dev_2A10CD94EF974D1A8E01C79778B84FD7"
+    name: "ERA-3AEB1623V resistor"
+    type: "resistor"
+    units:
+      -
+        id: "main"
+        ports:
+          -
+            electrical_type: "passive"
+            id: "1"
+            name: "1"
+          -
+            electrical_type: "passive"
+            id: "2"
+            name: "2"
+    version: 1
+  -
+    id: "dev_5D3AD1DD8DC74685B54B41626963EE38"
+    name: "GRT188R60J226ME13D capacitor"
+    type: "capacitor"
+    units:
+      -
+        id: "main"
+        ports:
+          -
+            electrical_type: "passive"
+            id: "1"
+            name: "1"
+          -
+            electrical_type: "passive"
+            id: "2"
+            name: "2"
+    version: 1
+  -
+    id: "dev_8443A6FD6AB946968067D4360CA24FF8"
+    name: "ERJ-3EKF5113V resistor"
+    type: "resistor"
+    units:
+      -
+        id: "main"
+        ports:
+          -
+            electrical_type: "passive"
+            id: "1"
+            name: "1"
+          -
+            electrical_type: "passive"
+            id: "2"
+            name: "2"
+    version: 1
+format: "eda-parts"
+packages:
+  -
+    body:
+      height: "3mm"
+      length: "4mm"
+      width: "14.55mm"
+    compatible_footprint_i_ds:
+      - "fp_10174523revaheaderra25mmpitch05pin_1-5"
+    id: "pkg_10174523revaheaderra25mmpitch05pin_1-5"
+    name: "Amphenol 10174523 5P"
+    pins:
+      - "1"
+      - "2"
+      - "3"
+      - "4"
+      - "5"
+    version: 1
+  -
+    body:
+      height: "1.33mm"
+      height_maximum: "1.33mm"
+      length: "3mm"
+      length_maximum: "3.1mm"
+      length_minimum: "2.9mm"
+      width: "2.8mm"
+      width_maximum: "2.9mm"
+      width_minimum: "2.7mm"
+    compatible_footprint_i_ds:
+      - "fp_sil0008c_1-9"
+    id: "pkg_sil0008c_1-9"
+    name: "TI SIL0008C"
+    pins:
+      - "1"
+      - "2"
+      - "3"
+      - "4"
+      - "5"
+      - "6"
+      - "7"
+      - "8"
+      - "9"
+    version: 2
+  -
+    body:
+      length: "1.6mm"
+      width: "0.8mm"
+    compatible_footprint_i_ds:
+      - "fp_standard_capacitor_0603"
+      - "fp_standard_fuse_0603"
+      - "fp_standard_inductor_0603"
+      - "fp_standard_resistor_0603"
+    id: "pkg_standard_0603"
+    name: "0603 (1608 Metric)"
+    pins:
+      - "1"
+      - "2"
+    version: 1
+  -
+    body:
+      length: "2mm"
+      width: "1.25mm"
+    compatible_footprint_i_ds:
+      - "fp_standard_0805"
+    id: "pkg_standard_0805"
+    name: "0805 (2012 Metric)"
+    pins:
+      - "1"
+      - "2"
+    version: 1
+parts:
+  -
+    description: "162 kOhms ±0.1% 0.1W, 1\/10W Chip Resistor 0603 (1608 Metric) Automotive AEC-Q200 Thin Film"
+    device_id: "dev_2A10CD94EF974D1A8E01C79778B84FD7"
+    distributor_parts:
+      -
+        distributor: "digikey"
+        part_number: "P162KDBCT-ND"
+        product_url: "https:\/\/www.digikey.com.au\/en\/products\/detail\/panasonic-industry\/ERA-3AEB1623V\/2026945"
+    id: "part_0BE2B834422A4257833959E24A62BB03"
+    manufacturer: "Panasonic Industry"
+    manufacturer_part_number: "ERA-3AEB1623V"
+    package_id: "pkg_standard_0603"
+    pin_map:
+      "1":
+        - "1"
+      "2":
+        - "2"
+    provenance:
+      -
+        confidence: "high"
+        reference: "DigiKey P162KDBCT-ND product listing, retrieved 2026-10-24"
+        source: "distributor"
+    specifications:
+      power_rating:
+        provenance:
+          confidence: "high"
+          reference: "DigiKey P162KDBCT-ND product listing, retrieved 2026-10-24"
+          source: "distributor"
+        value: "0.1W"
+      resistance:
+        provenance:
+          confidence: "high"
+          reference: "DigiKey P162KDBCT-ND product listing, retrieved 2026-10-24"
+          source: "distributor"
+        value: "162000ohm"
+      temperature_coefficient:
+        provenance:
+          confidence: "high"
+          reference: "DigiKey P162KDBCT-ND product listing, retrieved 2026-10-24"
+          source: "distributor"
+        value: 25
+      tolerance:
+        provenance:
+          confidence: "high"
+          reference: "DigiKey P162KDBCT-ND product listing, retrieved 2026-10-24"
+          source: "distributor"
+        value: "0.1%"
+    version: 1
+  -
+    device_id: "dev_1C13511269C540FC9E391E0B60390DE0"
+    id: "part_145F292B779343A2B0275F2DB288AD60"
+    manufacturer: "Amphenol (FCI)"
+    manufacturer_part_number: "10174523-050000LF"
+    model3d:
+      alignment:
+        pin1_unverified: true
+        score: 1
+        source: "automatic"
+      format: "step"
+      offset:
+        x: "-2.50497245788574mm"
+        y: "0.71689559942387mm"
+        z: "2.00000333786011mm"
+      rotation_degrees:
+        x: 90
+        y: 0
+        z: 0
+      sha256: "22920f4e1ada7658e43afeaddba8d52c3d85aa5c1c5436c0643d939ec36515e3"
+    package_id: "pkg_10174523revaheaderra25mmpitch05pin_1-5"
+    pin_map:
+      "1":
+        - "1"
+      "2":
+        - "2"
+      "3":
+        - "3"
+      "4":
+        - "4"
+      "5":
+        - "5"
+    provenance:
+      -
+        reference: "https:\/\/cdn.amphenol-cs.com\/media\/wysiwyg\/files\/drawing\/10174523.pdf, PDF page 1: Drawing 10174523-XX0000LF with XX=05 gives the 5-pin version."
+        source: "ai_inference"
+      -
+        reference: "https:\/\/cdn.amphenol-cs.com\/media\/wysiwyg\/files\/documentation\/datasheet\/power\/pwr-battery-connector.pdf, PDF page 2: Part number table."
+        source: "ai_inference"
+      -
+        reference: "10174523 Rev A Header RA 2.5mm Pitch (05 pin): pads 1, 2, 3, 4, 5 were extracted without their own citation; their dimensions are attributed to the package's land-pattern drawing. Verify them against it."
+        source: "engineering_rule"
+      -
+        reference: "10174523 Rev A Header RA 2.5mm Pitch (05 pin): the drawing dimensions no copper for these pads, so it follows IPC-7251 level B (hole + 0.6 mm): Ø1.8 mm round on 1, 2, 3, 4, 5."
+        source: "engineering_rule"
+      -
+        reference: "Pin numbering and pin-1 position are not marked on the drawing. Pads 1-5 are assigned left to right in the layout figure; confirm against the mating connector."
+        source: "import"
+      -
+        reference: "Copper pad size is not dimensioned. Only the Ø1.20 plated drill is given, and the app sizes the copper from the hole."
+        source: "import"
+      -
+        reference: "The tail position relative to the body in the side view is not dimensioned, so the origin is the hole-row center rather than the body center. The body height of 3.00 mm comes from the front-view dimension and its orientation relative to the PCB is not fully certain."
+        source: "import"
+      -
+        reference: "Voltage rating is not given as a working voltage: the drawing states 500V dielectric and the brochure states >250V RMS dielectric withstanding, so it is omitted. Mating cycles are not stated for this exact blade type, so they are omitted too."
+        source: "import"
+      -
+        reference: "https:\/\/cdn.amphenol-cs.com\/media\/wysiwyg\/files\/3d\/s10174523-05xx00lf.zip"
+        source: "import"
+    specifications:
+      current_rating:
+        provenance:
+          page: 1
+          reference: "https:\/\/cdn.amphenol-cs.com\/media\/wysiwyg\/files\/drawing\/10174523.pdf, PDF page 1: Drawing note: Current Rating 5A."
+          source: "ai_inference"
+        value: "5A"
+      pitch:
+        provenance:
+          page: 1
+          reference: "https:\/\/cdn.amphenol-cs.com\/media\/wysiwyg\/files\/drawing\/10174523.pdf, PDF page 1: Pin pitch 2.50 dimension; title Header RA 2.5mm Pitch."
+          source: "ai_inference"
+        value: "2.5mm"
+    version: 1
+  -
+    description: "511 kOhms ±1% 0.1W, 1\/10W Chip Resistor 0603 (1608 Metric) Automotive AEC-Q200 Thick Film"
+    device_id: "dev_8443A6FD6AB946968067D4360CA24FF8"
+    distributor_parts:
+      -
+        distributor: "digikey"
+        part_number: "P511KHCT-ND"
+        product_url: "https:\/\/www.digikey.com.au\/en\/products\/detail\/panasonic-industry\/ERJ-3EKF5113V\/37788"
+    id: "part_32DF6205A9C7423DBB31F38E0C963DA4"
+    manufacturer: "Panasonic Industry"
+    manufacturer_part_number: "ERJ-3EKF5113V"
+    package_id: "pkg_standard_0603"
+    pin_map:
+      "1":
+        - "1"
+      "2":
+        - "2"
+    provenance:
+      -
+        confidence: "high"
+        reference: "DigiKey P511KHCT-ND product listing, retrieved 2026-10-24"
+        source: "distributor"
+    specifications:
+      power_rating:
+        provenance:
+          confidence: "high"
+          reference: "DigiKey P511KHCT-ND product listing, retrieved 2026-10-24"
+          source: "distributor"
+        value: "0.1W"
+      resistance:
+        provenance:
+          confidence: "high"
+          reference: "DigiKey P511KHCT-ND product listing, retrieved 2026-10-24"
+          source: "distributor"
+        value: "511000ohm"
+      temperature_coefficient:
+        provenance:
+          confidence: "high"
+          reference: "DigiKey P511KHCT-ND product listing, retrieved 2026-10-24"
+          source: "distributor"
+        value: 100
+      tolerance:
+        provenance:
+          confidence: "high"
+          reference: "DigiKey P511KHCT-ND product listing, retrieved 2026-10-24"
+          source: "distributor"
+        value: "1%"
+    version: 1
+  -
+    description: "10 µF ±10% 10V Ceramic Capacitor X7R 0805 (2012 Metric)"
+    device_id: "dev_0876866F8D414E4DA7F36F31CEDBA0EB"
+    distributor_parts:
+      -
+        distributor: "digikey"
+        part_number: "490-12646-1-ND"
+        product_url: "https:\/\/www.digikey.com.au\/en\/products\/detail\/murata-electronics\/GCJ21BR71A106KE01L\/4903511"
+    id: "part_A099C77312744E789C9CF7808C423DC0"
+    manufacturer: "Murata Electronics"
+    manufacturer_part_number: "GCJ21BR71A106KE01L"
+    package_id: "pkg_standard_0805"
+    pin_map:
+      "1":
+        - "1"
+      "2":
+        - "2"
+    provenance:
+      -
+        confidence: "high"
+        reference: "DigiKey 490-12646-1-ND product listing, retrieved 2026-10-22"
+        source: "distributor"
+    specifications:
+      capacitance:
+        provenance:
+          confidence: "high"
+          reference: "DigiKey 490-12646-1-ND product listing, retrieved 2026-10-22"
+          source: "distributor"
+        value: "1E-05F"
+      dielectric:
+        provenance:
+          confidence: "high"
+          reference: "DigiKey 490-12646-1-ND product listing, retrieved 2026-10-22"
+          source: "distributor"
+        value: "X7R"
+      tolerance:
+        provenance:
+          confidence: "high"
+          reference: "DigiKey 490-12646-1-ND product listing, retrieved 2026-10-22"
+          source: "distributor"
+        value: "10%"
+      voltage_rating:
+        provenance:
+          confidence: "high"
+          reference: "DigiKey 490-12646-1-ND product listing, retrieved 2026-10-22"
+          source: "distributor"
+        value: "10V"
+    version: 1
+  -
+    description: "22 µF ±20% 6.3V Ceramic Capacitor X5R 0603 (1608 Metric)"
+    device_id: "dev_5D3AD1DD8DC74685B54B41626963EE38"
+    distributor_parts:
+      -
+        distributor: "digikey"
+        part_number: "490-GRT188R60J226ME13DCT-ND"
+        product_url: "https:\/\/www.digikey.com.au\/en\/products\/detail\/murata-electronics\/GRT188R60J226ME13D\/10691519"
+    id: "part_BF49A41C36A74C7E811AD2A8CA5FFBBF"
+    manufacturer: "Murata Electronics"
+    manufacturer_part_number: "GRT188R60J226ME13D"
+    package_id: "pkg_standard_0603"
+    pin_map:
+      "1":
+        - "1"
+      "2":
+        - "2"
+    provenance:
+      -
+        confidence: "high"
+        reference: "DigiKey 490-GRT188R60J226ME13DCT-ND product listing, retrieved 2026-10-22"
+        source: "distributor"
+    specifications:
+      capacitance:
+        provenance:
+          confidence: "high"
+          reference: "DigiKey 490-GRT188R60J226ME13DCT-ND product listing, retrieved 2026-10-22"
+          source: "distributor"
+        value: "2.2E-05F"
+      dielectric:
+        provenance:
+          confidence: "high"
+          reference: "DigiKey 490-GRT188R60J226ME13DCT-ND product listing, retrieved 2026-10-22"
+          source: "distributor"
+        value: "X5R"
+      tolerance:
+        provenance:
+          confidence: "high"
+          reference: "DigiKey 490-GRT188R60J226ME13DCT-ND product listing, retrieved 2026-10-22"
+          source: "distributor"
+        value: "20%"
+      voltage_rating:
+        provenance:
+          confidence: "high"
+          reference: "DigiKey 490-GRT188R60J226ME13DCT-ND product listing, retrieved 2026-10-22"
+          source: "distributor"
+        value: "6.3V"
+    version: 1
+  -
+    device_id: "dev_007871FB9E69469783D76F4673EBB7E0"
+    id: "part_EF48B947F4E64D4896BAB2BFC2017C04"
+    manufacturer: "Texas Instruments"
+    manufacturer_part_number: "TPS82084SILT"
+    model3d:
+      alignment:
+        score: 1
+        source: "automatic"
+      format: "step"
+      sha256: "61dca11161fc5523174ff76323a9ee2e819c8aea797db593e3bad9160f0e7d24"
+      source: "drawing_features"
+    package_id: "pkg_sil0008c_1-9"
+    pin_map:
+      EN:
+        - "1"
+      EP:
+        - "9"
+      FB:
+        - "7"
+      GND:
+        - "5"
+        - "6"
+      PG:
+        - "2"
+      VIN:
+        - "3"
+        - "4"
+      VOUT:
+        - "8"
+    provenance:
+      -
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf, PDF page 23: The exact TPS82084SILT ordering row lists an 8-pin µSiP (SIL), 250 units, small tape and reel."
+        source: "ai_inference"
+      -
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf, PDF page 21: The corresponding SIL0008C drawing supplies the solder-mask-defined PCB land pattern."
+        source: "ai_inference"
+      -
+        reference: "https:\/\/www.ti.com\/lit\/ug\/slvuah5\/slvuah5.pdf?ts=1796012173827, PDF page 7: Figure 8, U1: left VIN 3\/4, EN, GND 5\/6, PAD; right VOUT, FB, PG, in top-to-bottom order."
+        source: "ai_inference"
+      -
+        reference: "SIL0008C: pads 1, 2, 3, 4, 5, 6, 7, 8, 9 were extracted without their own citation; their dimensions are attributed to the package's land-pattern drawing. Verify them against it."
+        source: "engineering_rule"
+      -
+        reference: "SIL0008C: pad 1 SMD mask offset -0.05 mm from PCB preference 0.01 mm; datasheet MIN 0.05 mm."
+        source: "engineering_rule"
+      -
+        reference: "SIL0008C: pad 2 SMD mask offset -0.05 mm from PCB preference 0.01 mm; datasheet MIN 0.05 mm."
+        source: "engineering_rule"
+      -
+        reference: "SIL0008C: pad 3 SMD mask offset -0.05 mm from PCB preference 0.01 mm; datasheet MIN 0.05 mm."
+        source: "engineering_rule"
+      -
+        reference: "SIL0008C: pad 4 SMD mask offset -0.05 mm from PCB preference 0.01 mm; datasheet MIN 0.05 mm."
+        source: "engineering_rule"
+      -
+        reference: "SIL0008C: pad 8 SMD mask offset -0.05 mm from PCB preference 0.01 mm; datasheet MIN 0.05 mm."
+        source: "engineering_rule"
+      -
+        reference: "SIL0008C: pad 7 SMD mask offset -0.05 mm from PCB preference 0.01 mm; datasheet MIN 0.05 mm."
+        source: "engineering_rule"
+      -
+        reference: "SIL0008C: pad 6 SMD mask offset -0.05 mm from PCB preference 0.01 mm; datasheet MIN 0.05 mm."
+        source: "engineering_rule"
+      -
+        reference: "SIL0008C: pad 5 SMD mask offset -0.05 mm from PCB preference 0.01 mm; datasheet MIN 0.05 mm."
+        source: "engineering_rule"
+      -
+        reference: "SIL0008C: pad 9 SMD mask offset -0.05 mm from PCB preference 0.01 mm; datasheet MIN 0.05 mm."
+        source: "engineering_rule"
+      -
+        reference: "SIL0008C: the drawing's 10 stencil apertures are the top paste layer; pads 1, 2, 3, 4, 8, 7, 6, 5, 9 have no paste of their own."
+        source: "engineering_rule"
+      -
+        reference: "SIL0008C: the extracted land pattern differs from the stored TI SIL0008C footprint (pad 1 has different solder-mask geometry or rules); the stored footprint was kept. SIL0008C: the drawing documents 10 stencil apertures the stored footprint does not have; the stored definition was kept. Extract a distinct footprint to use them."
+        source: "engineering_rule"
+    version: 1
+version: "0.1"

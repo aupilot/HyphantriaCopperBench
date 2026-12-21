@@ -1,0 +1,1069 @@
+components:
+  -
+    device:
+      kind: "ground"
+    id: "cmp_0BC9297F2C8E498D8136E607F0C22520"
+    intent:
+      placement: []
+    population:
+      default_state: "fitted"
+      state: "required"
+    provenance:
+      -
+        page: 10
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 shows an unlabeled parallel-bar ground below R2."
+        source: "ai_inference"
+      -
+        reference: "Partial reference extraction diagnostics:\nFigure 5 does not draw a separate exposed-pad terminal, so no EP drawing position is recoverable. The datasheet requires the exposed pad to connect to GND.\nSource mentions C101, absent from the proposal. Check whether it belongs to the selected circuit; do not silently omit it.\nTable 3 does not select a C2 alternative: Samsung CL21B226MQQNNNE (X7R) or TDK C2012X7S1A226M125AC (X7S). Both are listed as 22 µF, 6.3 V, size 0805.\nThe EP-to-GND connection is documented on page 3 but has no drawn terminal or wire in Figure 5.\nThe source specifies a 2.5 V to 6 V input range, not a single nominal input voltage.\nVIN is specified as 2.5 V to 6 V with no selected nominal voltage.\nImportant: U1.EP: Solder the exposed thermal pad to the PCB and connect it to GND.\nTuner “Output-voltage feedback divider” unavailable: Duplicate of the tuner “Output voltage feedback resistor divider”: both candidates refer to the same R1\/R2 network and datasheet Equation (3).\nU1: symbol arranged like the reference design, with its pins on the same sides and in the same order. Connections are unchanged.\nSource geometry could not be preserved: Incomplete or overlapping source symbol sections for U1. Arranged the recovered parts and routed their connections."
+        source: "import"
+    reference: "GND3"
+    requirements: {}
+    resolution: "generic"
+    schematic_placement:
+      position:
+        x: -280
+        y: -160
+      rotation_degrees: 0
+      sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    source_pin_numbers:
+      "1": []
+    symbol_scale: 0.5
+    value_label_offset:
+      x: -12.5
+      y: 33
+  -
+    device:
+      kind: "resistor"
+    id: "cmp_23BBE4E3270A419CAAE8A1C85D79BCEE"
+    intent:
+      placement: []
+    population:
+      default_state: "fitted"
+      state: "required"
+    provenance:
+      -
+        page: 10
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 shows 162k between FB and ground. Table 3 specifies 1% accuracy."
+        source: "ai_inference"
+      -
+        reference: "Partial reference extraction diagnostics:\nFigure 5 does not draw a separate exposed-pad terminal, so no EP drawing position is recoverable. The datasheet requires the exposed pad to connect to GND.\nSource mentions C101, absent from the proposal. Check whether it belongs to the selected circuit; do not silently omit it.\nTable 3 does not select a C2 alternative: Samsung CL21B226MQQNNNE (X7R) or TDK C2012X7S1A226M125AC (X7S). Both are listed as 22 µF, 6.3 V, size 0805.\nThe EP-to-GND connection is documented on page 3 but has no drawn terminal or wire in Figure 5.\nThe source specifies a 2.5 V to 6 V input range, not a single nominal input voltage.\nVIN is specified as 2.5 V to 6 V with no selected nominal voltage.\nImportant: U1.EP: Solder the exposed thermal pad to the PCB and connect it to GND.\nTuner “Output-voltage feedback divider” unavailable: Duplicate of the tuner “Output voltage feedback resistor divider”: both candidates refer to the same R1\/R2 network and datasheet Equation (3).\nU1: symbol arranged like the reference design, with its pins on the same sides and in the same order. Connections are unchanged.\nSource geometry could not be preserved: Incomplete or overlapping source symbol sections for U1. Arranged the recovered parts and routed their connections."
+        source: "import"
+    reference: "R2"
+    reference_label_offset:
+      x: -14.5
+      y: -9
+    requirements:
+      critical:
+        - "tolerance"
+      values:
+        resistance:
+          provenance:
+            page: 10
+            reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 shows 162k between FB and ground. Table 3 specifies 1% accuracy."
+            source: "ai_inference"
+          value: "162000ohm"
+        tolerance:
+          provenance:
+            page: 10
+            reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 shows 162k between FB and ground. Table 3 specifies 1% accuracy."
+            source: "ai_inference"
+          value: "1%"
+    resolution: "generic"
+    role: "Lower feedback-divider resistor"
+    schematic_placement:
+      position:
+        x: 40
+        y: -60
+      rotation_degrees: 90
+      sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    selected_part_id: "part_0BE2B834422A4257833959E24A62BB03"
+    source_pin_numbers:
+      "1": []
+      "2": []
+    symbol_scale: 0.5
+    value_label_offset:
+      x: 0.5
+      y: -9
+  -
+    device:
+      definition: "dev_1C13511269C540FC9E391E0B60390DE0"
+    id: "cmp_2A8EAB65208B49E3B6366356C791EBC0"
+    intent:
+      placement: []
+    population:
+      state: "required"
+    provenance: []
+    reference: "J1"
+    requirements: {}
+    resolution: "resolved"
+    schematic_placement:
+      position:
+        x: 360
+        y: -140
+      rotation_degrees: 0
+      sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    selected_part_id: "part_145F292B779343A2B0275F2DB288AD60"
+    symbol_scale: 0.5
+  -
+    device:
+      kind: "ground"
+    id: "cmp_3CF7121E91D14723AD9160F821A2D346"
+    intent:
+      placement: []
+    population:
+      state: "required"
+    provenance: []
+    reference: "GND7"
+    requirements: {}
+    schematic_placement:
+      position:
+        x: 220
+        y: -60
+      rotation_degrees: 0
+      sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    symbol_scale: 0.5
+  -
+    device:
+      kind: "ground"
+    id: "cmp_4D4730001F384A42BFC92DFCA2579AB3"
+    intent:
+      placement: []
+    population:
+      state: "required"
+    provenance:
+      -
+        reference: "Ground symbol drawn at a terminal of net GND. Connectivity is unchanged."
+        source: "engineering_rule"
+      -
+        reference: "Partial reference extraction diagnostics:\nFigure 5 does not draw a separate exposed-pad terminal, so no EP drawing position is recoverable. The datasheet requires the exposed pad to connect to GND.\nSource mentions C101, absent from the proposal. Check whether it belongs to the selected circuit; do not silently omit it.\nTable 3 does not select a C2 alternative: Samsung CL21B226MQQNNNE (X7R) or TDK C2012X7S1A226M125AC (X7S). Both are listed as 22 µF, 6.3 V, size 0805.\nThe EP-to-GND connection is documented on page 3 but has no drawn terminal or wire in Figure 5.\nThe source specifies a 2.5 V to 6 V input range, not a single nominal input voltage.\nVIN is specified as 2.5 V to 6 V with no selected nominal voltage.\nImportant: U1.EP: Solder the exposed thermal pad to the PCB and connect it to GND.\nTuner “Output-voltage feedback divider” unavailable: Duplicate of the tuner “Output voltage feedback resistor divider”: both candidates refer to the same R1\/R2 network and datasheet Equation (3).\nU1: symbol arranged like the reference design, with its pins on the same sides and in the same order. Connections are unchanged.\nSource geometry could not be preserved: Incomplete or overlapping source symbol sections for U1. Arranged the recovered parts and routed their connections."
+        source: "import"
+    reference: "GND5"
+    requirements: {}
+    schematic_placement:
+      position:
+        x: 140
+        y: -160
+      rotation_degrees: 0
+      sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    symbol_scale: 0.5
+    value_label_offset:
+      x: 17
+      y: 8
+  -
+    device:
+      kind: "resistor"
+    id: "cmp_73586E24F1C44C6C85B0705C2B1A0332"
+    intent:
+      placement: []
+    population:
+      default_state: "fitted"
+      state: "required"
+    provenance:
+      -
+        page: 10
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 shows 80.6k between VOUT and FB. Table 3 specifies 1% accuracy."
+        source: "ai_inference"
+      -
+        reference: "Partial reference extraction diagnostics:\nFigure 5 does not draw a separate exposed-pad terminal, so no EP drawing position is recoverable. The datasheet requires the exposed pad to connect to GND.\nSource mentions C101, absent from the proposal. Check whether it belongs to the selected circuit; do not silently omit it.\nTable 3 does not select a C2 alternative: Samsung CL21B226MQQNNNE (X7R) or TDK C2012X7S1A226M125AC (X7S). Both are listed as 22 µF, 6.3 V, size 0805.\nThe EP-to-GND connection is documented on page 3 but has no drawn terminal or wire in Figure 5.\nThe source specifies a 2.5 V to 6 V input range, not a single nominal input voltage.\nVIN is specified as 2.5 V to 6 V with no selected nominal voltage.\nImportant: U1.EP: Solder the exposed thermal pad to the PCB and connect it to GND.\nTuner “Output-voltage feedback divider” unavailable: Duplicate of the tuner “Output voltage feedback resistor divider”: both candidates refer to the same R1\/R2 network and datasheet Equation (3).\nU1: symbol arranged like the reference design, with its pins on the same sides and in the same order. Connections are unchanged.\nSource geometry could not be preserved: Incomplete or overlapping source symbol sections for U1. Arranged the recovered parts and routed their connections."
+        source: "import"
+    reference: "R1"
+    reference_label_offset:
+      x: -14.5
+      y: -9
+    requirements:
+      critical:
+        - "tolerance"
+      values:
+        resistance:
+          provenance:
+            reference: "Tuner Output voltage feedback resistor divider"
+            source: "calculation"
+          value: "511000ohm"
+        tolerance:
+          provenance:
+            page: 10
+            reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 shows 80.6k between VOUT and FB. Table 3 specifies 1% accuracy."
+            source: "ai_inference"
+          value: "1%"
+    resolution: "generic"
+    role: "Upper feedback-divider resistor"
+    schematic_placement:
+      position:
+        x: 40
+        y: -180
+      rotation_degrees: 90
+      sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    selected_part_id: "part_32DF6205A9C7423DBB31F38E0C963DA4"
+    source_pin_numbers:
+      "1": []
+      "2": []
+    symbol_scale: 0.5
+    value_label_offset:
+      x: 0.5
+      y: -9
+  -
+    device:
+      kind: "capacitor"
+    id: "cmp_93C2BCF793C94786A2C7186DB58D0DF5"
+    intent:
+      placement: []
+    population:
+      default_state: "fitted"
+      state: "required"
+    provenance:
+      -
+        page: 10
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 shows C1 from VIN to ground. Table 3 specifies the Murata 10 V X7R ceramic capacitor in size 0805."
+        source: "ai_inference"
+      -
+        page: 11
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Section 8.2.1.2.2 requires at least 10 µF nominal and at least 5 µF effective input capacitance."
+        source: "ai_inference"
+      -
+        page: 10
+        reference: "Datasheet recommendation “Input and output capacitor selection”: . Use ceramic capacitors. C1 (VIN to GND) is fitted as 10 µF, 10 V, X7R; use at least 10 µF nominal and verify at least 5 µF effective capacitance across the input operating range. C2 (VOUT to GND) is fitted as 22 µF, 6.3 V; 22 µF is the typical recommendation, and at least 8 µF effective is required. Check the actual capacitors' DC-bias characteristics; nominal capacitance and voltage rating alone do not establish effective capacitance. Output capacitance above 150 µF may require a reduced startup load to avoid hiccup protection. The <20 mV ripple is a design target to verify on the built circuit, not a result guaranteed by these capacitance limits. | https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 and Table 3 identify C1 as the 10 µF input capacitor and C2 as the 22 µF output capacitor. Table 2 lists output ripple below 20 mV as an example design requirement."
+        source: "ai_inference"
+      -
+        page: 11
+        reference: "Datasheet recommendation “Input and output capacitor selection”: . Use ceramic capacitors. C1 (VIN to GND) is fitted as 10 µF, 10 V, X7R; use at least 10 µF nominal and verify at least 5 µF effective capacitance across the input operating range. C2 (VOUT to GND) is fitted as 22 µF, 6.3 V; 22 µF is the typical recommendation, and at least 8 µF effective is required. Check the actual capacitors' DC-bias characteristics; nominal capacitance and voltage rating alone do not establish effective capacitance. Output capacitance above 150 µF may require a reduced startup load to avoid hiccup protection. The <20 mV ripple is a design target to verify on the built circuit, not a result guaranteed by these capacitance limits. | https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Section 8.2.1.2.2 gives the nominal and effective capacitance requirements, explains DC-bias derating, and describes the startup caveat above 150 µF. It does not provide a sizing equation."
+        source: "ai_inference"
+      -
+        reference: "Partial reference extraction diagnostics:\nFigure 5 does not draw a separate exposed-pad terminal, so no EP drawing position is recoverable. The datasheet requires the exposed pad to connect to GND.\nSource mentions C101, absent from the proposal. Check whether it belongs to the selected circuit; do not silently omit it.\nTable 3 does not select a C2 alternative: Samsung CL21B226MQQNNNE (X7R) or TDK C2012X7S1A226M125AC (X7S). Both are listed as 22 µF, 6.3 V, size 0805.\nThe EP-to-GND connection is documented on page 3 but has no drawn terminal or wire in Figure 5.\nThe source specifies a 2.5 V to 6 V input range, not a single nominal input voltage.\nVIN is specified as 2.5 V to 6 V with no selected nominal voltage.\nImportant: U1.EP: Solder the exposed thermal pad to the PCB and connect it to GND.\nTuner “Output-voltage feedback divider” unavailable: Duplicate of the tuner “Output voltage feedback resistor divider”: both candidates refer to the same R1\/R2 network and datasheet Equation (3).\nU1: symbol arranged like the reference design, with its pins on the same sides and in the same order. Connections are unchanged.\nSource geometry could not be preserved: Incomplete or overlapping source symbol sections for U1. Arranged the recovered parts and routed their connections."
+        source: "import"
+    reference: "C1"
+    reference_label_offset:
+      x: -14.5
+      y: -13
+    requested_part_number: "GRM21BR71A106KE51"
+    requirements:
+      values:
+        capacitance:
+          provenance:
+            page: 10
+            reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 shows C1 from VIN to ground. Table 3 specifies the Murata 10 V X7R ceramic capacitor in size 0805."
+            source: "ai_inference"
+          value: "1E-05F"
+        dielectric:
+          provenance:
+            page: 10
+            reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 shows C1 from VIN to ground. Table 3 specifies the Murata 10 V X7R ceramic capacitor in size 0805."
+            source: "ai_inference"
+          value: "X7R"
+        voltage_rating:
+          provenance:
+            page: 10
+            reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 shows C1 from VIN to ground. Table 3 specifies the Murata 10 V X7R ceramic capacitor in size 0805."
+            source: "ai_inference"
+          value: "10V"
+    resolution: "generic"
+    role: "Input filter capacitor"
+    schematic_placement:
+      position:
+        x: -280
+        y: -180
+      rotation_degrees: 90
+      sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    selected_part_id: "part_A099C77312744E789C9CF7808C423DC0"
+    source_pin_numbers:
+      "1": []
+      "2": []
+    symbol_scale: 0.5
+    value_label_offset:
+      x: 0.5
+      y: -13
+  -
+    device:
+      definition: "dev_007871FB9E69469783D76F4673EBB7E0"
+    id: "cmp_B3041667679342EBA87AEBBF3A1442CD"
+    intent:
+      placement: []
+    intentionally_unconnected_ports:
+      - "PG"
+    population:
+      default_state: "fitted"
+      state: "required"
+    provenance:
+      -
+        page: 10
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 block is labeled TPS82085. Section 8.1 states that TPS82084 uses the same pins and BOM and differs in rated output current."
+        source: "ai_inference"
+      -
+        page: 3
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | µSiL pin table identifies pins 1–8 and requires the exposed thermal pad to be soldered to GND. EP package pin 9 is from the supplied exact-part interface."
+        source: "ai_inference"
+      -
+        reference: "Partial reference extraction diagnostics:\nFigure 5 does not draw a separate exposed-pad terminal, so no EP drawing position is recoverable. The datasheet requires the exposed pad to connect to GND.\nSource mentions C101, absent from the proposal. Check whether it belongs to the selected circuit; do not silently omit it.\nTable 3 does not select a C2 alternative: Samsung CL21B226MQQNNNE (X7R) or TDK C2012X7S1A226M125AC (X7S). Both are listed as 22 µF, 6.3 V, size 0805.\nThe EP-to-GND connection is documented on page 3 but has no drawn terminal or wire in Figure 5.\nThe source specifies a 2.5 V to 6 V input range, not a single nominal input voltage.\nVIN is specified as 2.5 V to 6 V with no selected nominal voltage.\nImportant: U1.EP: Solder the exposed thermal pad to the PCB and connect it to GND.\nTuner “Output-voltage feedback divider” unavailable: Duplicate of the tuner “Output voltage feedback resistor divider”: both candidates refer to the same R1\/R2 network and datasheet Equation (3).\nU1: symbol arranged like the reference design, with its pins on the same sides and in the same order. Connections are unchanged.\nSource geometry could not be preserved: Incomplete or overlapping source symbol sections for U1. Arranged the recovered parts and routed their connections."
+        source: "import"
+    reference: "U1"
+    reference_label_offset:
+      x: -60
+      y: -160.5
+    requested_part_number: "TPS82084SILT"
+    requirements: {}
+    resolution: "resolved"
+    role: "Synchronous step-down converter module"
+    schematic_placement:
+      position:
+        x: -100
+        y: -100
+      rotation_degrees: 0
+      sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    selected_part_id: "part_EF48B947F4E64D4896BAB2BFC2017C04"
+    source_pin_numbers:
+      EN:
+        - "1"
+      EP:
+        - "9"
+      FB:
+        - "7"
+      GND:
+        - "5"
+        - "6"
+      PG:
+        - "2"
+      VIN:
+        - "3"
+        - "4"
+      VOUT:
+        - "8"
+    symbol_scale: 0.5
+    value_label_offset:
+      x: -24.5
+      y: -160.5
+  -
+    device:
+      kind: "ground"
+    id: "cmp_B5A4755A08564C91BF6511822576C440"
+    intent:
+      placement: []
+    population:
+      default_state: "fitted"
+      state: "required"
+    provenance:
+      -
+        page: 10
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 shows an unlabeled parallel-bar ground below C2."
+        source: "ai_inference"
+      -
+        reference: "Partial reference extraction diagnostics:\nFigure 5 does not draw a separate exposed-pad terminal, so no EP drawing position is recoverable. The datasheet requires the exposed pad to connect to GND.\nSource mentions C101, absent from the proposal. Check whether it belongs to the selected circuit; do not silently omit it.\nTable 3 does not select a C2 alternative: Samsung CL21B226MQQNNNE (X7R) or TDK C2012X7S1A226M125AC (X7S). Both are listed as 22 µF, 6.3 V, size 0805.\nThe EP-to-GND connection is documented on page 3 but has no drawn terminal or wire in Figure 5.\nThe source specifies a 2.5 V to 6 V input range, not a single nominal input voltage.\nVIN is specified as 2.5 V to 6 V with no selected nominal voltage.\nImportant: U1.EP: Solder the exposed thermal pad to the PCB and connect it to GND.\nTuner “Output-voltage feedback divider” unavailable: Duplicate of the tuner “Output voltage feedback resistor divider”: both candidates refer to the same R1\/R2 network and datasheet Equation (3).\nU1: symbol arranged like the reference design, with its pins on the same sides and in the same order. Connections are unchanged.\nSource geometry could not be preserved: Incomplete or overlapping source symbol sections for U1. Arranged the recovered parts and routed their connections."
+        source: "import"
+    reference: "GND4"
+    requirements: {}
+    resolution: "generic"
+    schematic_placement:
+      position:
+        x: 40
+        y: -20
+      rotation_degrees: 0
+      sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    source_pin_numbers:
+      "1": []
+    symbol_scale: 0.5
+    value_label_offset:
+      x: -12.5
+      y: 33
+  -
+    device:
+      kind: "capacitor"
+    id: "cmp_BFBA11DD261042F380C4E2326337987C"
+    intent:
+      placement: []
+    population:
+      default_state: "fitted"
+      state: "required"
+    provenance:
+      -
+        page: 10
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 shows one C2 from VOUT to ground. Table 3 lists two alternative 22 µF, 6.3 V, 0805 ceramic capacitors."
+        source: "ai_inference"
+      -
+        page: 11
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Section 8.2.1.2.2 recommends 22 µF nominal and requires at least 8 µF effective output capacitance."
+        source: "ai_inference"
+      -
+        page: 10
+        reference: "Datasheet recommendation “Input and output capacitor selection”: . Use ceramic capacitors. C1 (VIN to GND) is fitted as 10 µF, 10 V, X7R; use at least 10 µF nominal and verify at least 5 µF effective capacitance across the input operating range. C2 (VOUT to GND) is fitted as 22 µF, 6.3 V; 22 µF is the typical recommendation, and at least 8 µF effective is required. Check the actual capacitors' DC-bias characteristics; nominal capacitance and voltage rating alone do not establish effective capacitance. Output capacitance above 150 µF may require a reduced startup load to avoid hiccup protection. The <20 mV ripple is a design target to verify on the built circuit, not a result guaranteed by these capacitance limits. | https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 and Table 3 identify C1 as the 10 µF input capacitor and C2 as the 22 µF output capacitor. Table 2 lists output ripple below 20 mV as an example design requirement."
+        source: "ai_inference"
+      -
+        page: 11
+        reference: "Datasheet recommendation “Input and output capacitor selection”: . Use ceramic capacitors. C1 (VIN to GND) is fitted as 10 µF, 10 V, X7R; use at least 10 µF nominal and verify at least 5 µF effective capacitance across the input operating range. C2 (VOUT to GND) is fitted as 22 µF, 6.3 V; 22 µF is the typical recommendation, and at least 8 µF effective is required. Check the actual capacitors' DC-bias characteristics; nominal capacitance and voltage rating alone do not establish effective capacitance. Output capacitance above 150 µF may require a reduced startup load to avoid hiccup protection. The <20 mV ripple is a design target to verify on the built circuit, not a result guaranteed by these capacitance limits. | https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Section 8.2.1.2.2 gives the nominal and effective capacitance requirements, explains DC-bias derating, and describes the startup caveat above 150 µF. It does not provide a sizing equation."
+        source: "ai_inference"
+      -
+        reference: "Partial reference extraction diagnostics:\nFigure 5 does not draw a separate exposed-pad terminal, so no EP drawing position is recoverable. The datasheet requires the exposed pad to connect to GND.\nSource mentions C101, absent from the proposal. Check whether it belongs to the selected circuit; do not silently omit it.\nTable 3 does not select a C2 alternative: Samsung CL21B226MQQNNNE (X7R) or TDK C2012X7S1A226M125AC (X7S). Both are listed as 22 µF, 6.3 V, size 0805.\nThe EP-to-GND connection is documented on page 3 but has no drawn terminal or wire in Figure 5.\nThe source specifies a 2.5 V to 6 V input range, not a single nominal input voltage.\nVIN is specified as 2.5 V to 6 V with no selected nominal voltage.\nImportant: U1.EP: Solder the exposed thermal pad to the PCB and connect it to GND.\nTuner “Output-voltage feedback divider” unavailable: Duplicate of the tuner “Output voltage feedback resistor divider”: both candidates refer to the same R1\/R2 network and datasheet Equation (3).\nU1: symbol arranged like the reference design, with its pins on the same sides and in the same order. Connections are unchanged.\nSource geometry could not be preserved: Incomplete or overlapping source symbol sections for U1. Arranged the recovered parts and routed their connections."
+        source: "import"
+    reference: "C2"
+    reference_label_offset:
+      x: -14.5
+      y: -13
+    requirements:
+      values:
+        capacitance:
+          provenance:
+            page: 10
+            reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 shows one C2 from VOUT to ground. Table 3 lists two alternative 22 µF, 6.3 V, 0805 ceramic capacitors."
+            source: "ai_inference"
+          value: "2.2E-05F"
+        voltage_rating:
+          provenance:
+            page: 10
+            reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 shows one C2 from VOUT to ground. Table 3 lists two alternative 22 µF, 6.3 V, 0805 ceramic capacitors."
+            source: "ai_inference"
+          value: "6.3V"
+    resolution: "generic"
+    role: "Output filter capacitor"
+    schematic_placement:
+      position:
+        x: 140
+        y: -180
+      rotation_degrees: 90
+      sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    selected_part_id: "part_BF49A41C36A74C7E811AD2A8CA5FFBBF"
+    source_pin_numbers:
+      "1": []
+      "2": []
+    symbol_scale: 0.5
+    value_label_offset:
+      x: 0.5
+      y: -13
+  -
+    device:
+      kind: "ground"
+    id: "cmp_D471DFE198854394B50666F1E966A06C"
+    intent:
+      placement: []
+    population:
+      default_state: "fitted"
+      state: "required"
+    provenance:
+      -
+        page: 10
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 shows an unlabeled parallel-bar ground below C1."
+        source: "ai_inference"
+      -
+        reference: "Partial reference extraction diagnostics:\nFigure 5 does not draw a separate exposed-pad terminal, so no EP drawing position is recoverable. The datasheet requires the exposed pad to connect to GND.\nSource mentions C101, absent from the proposal. Check whether it belongs to the selected circuit; do not silently omit it.\nTable 3 does not select a C2 alternative: Samsung CL21B226MQQNNNE (X7R) or TDK C2012X7S1A226M125AC (X7S). Both are listed as 22 µF, 6.3 V, size 0805.\nThe EP-to-GND connection is documented on page 3 but has no drawn terminal or wire in Figure 5.\nThe source specifies a 2.5 V to 6 V input range, not a single nominal input voltage.\nVIN is specified as 2.5 V to 6 V with no selected nominal voltage.\nImportant: U1.EP: Solder the exposed thermal pad to the PCB and connect it to GND.\nTuner “Output-voltage feedback divider” unavailable: Duplicate of the tuner “Output voltage feedback resistor divider”: both candidates refer to the same R1\/R2 network and datasheet Equation (3).\nU1: symbol arranged like the reference design, with its pins on the same sides and in the same order. Connections are unchanged.\nSource geometry could not be preserved: Incomplete or overlapping source symbol sections for U1. Arranged the recovered parts and routed their connections."
+        source: "import"
+    reference: "GND1"
+    requirements: {}
+    resolution: "generic"
+    schematic_placement:
+      position:
+        x: -200
+        y: -20
+      rotation_degrees: 0
+      sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    source_pin_numbers:
+      "1": []
+    symbol_scale: 0.5
+    value_label_offset:
+      x: -12.5
+      y: 33
+format: "eda-schematic"
+junctions:
+  -
+    id: "junc_019936592FEE4D7E92B6DEB3B5CF6B0B"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    position:
+      x: 220
+      y: -100
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "junc_47913EA8EFC84E37BE5EA948CA18C9F9"
+    net_id: "net_79325F350CDC4EC0ABFF44DAE8F80664"
+    position:
+      x: 40
+      y: -120
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "junc_4E914AD2E7B94A999D999914BF23F8F5"
+    net_id: "net_EAE6B3FD19594C85A2DBF82257A2176A"
+    position:
+      x: -200
+      y: -220
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "junc_5BAD5910C1FC466FB1766804B480CBCF"
+    net_id: "net_DA917CD3922D489F87CB2755C4A9E9A5"
+    position:
+      x: 140
+      y: -220
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "junc_638E8190744C4255BF1E3EE133BB4A12"
+    net_id: "net_DA917CD3922D489F87CB2755C4A9E9A5"
+    position:
+      x: 40
+      y: -220
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "junc_C9BFFD122D2D4CB2B78C069F9839B6E7"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    position:
+      x: -200
+      y: -60
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "junc_EAA20AACD8954C38A4A2B91E450BDB76"
+    net_id: "net_EAE6B3FD19594C85A2DBF82257A2176A"
+    position:
+      x: -280
+      y: -220
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+labels:
+  -
+    id: "label_318D09ED53E848128D286FE455FC4426"
+    net_id: "net_EAE6B3FD19594C85A2DBF82257A2176A"
+    position:
+      x: 260
+      y: -60
+    rotation_degrees: 0
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    text: "VIN"
+  -
+    id: "label_3BE1C9A2FD18408A93AD29590E9FB082"
+    net_id: "net_EAE6B3FD19594C85A2DBF82257A2176A"
+    position:
+      x: -320
+      y: -220
+    rotation_degrees: 0
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    text: "VIN"
+  -
+    id: "label_68EC9388E40940A184EDBD2DF7D23C52"
+    net_id: "net_DA917CD3922D489F87CB2755C4A9E9A5"
+    position:
+      x: 60
+      y: -220
+    rotation_degrees: 0
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    text: "VOUT"
+nets:
+  -
+    endpoints:
+      -
+        component_id: "cmp_23BBE4E3270A419CAAE8A1C85D79BCEE"
+        port_id: "1"
+      -
+        component_id: "cmp_73586E24F1C44C6C85B0705C2B1A0332"
+        port_id: "2"
+      -
+        component_id: "cmp_B3041667679342EBA87AEBBF3A1442CD"
+        port_id: "FB"
+    id: "net_79325F350CDC4EC0ABFF44DAE8F80664"
+    name: "FB"
+    provenance:
+      -
+        page: 10
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 connects FB to the junction of R1 and R2."
+        source: "ai_inference"
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    source_net_id: "net_79325F350CDC4EC0ABFF44DAE8F80664"
+  -
+    endpoints:
+      -
+        component_id: "cmp_0BC9297F2C8E498D8136E607F0C22520"
+        port_id: "1"
+      -
+        component_id: "cmp_23BBE4E3270A419CAAE8A1C85D79BCEE"
+        port_id: "2"
+      -
+        component_id: "cmp_2A8EAB65208B49E3B6366356C791EBC0"
+        port_id: "2"
+      -
+        component_id: "cmp_2A8EAB65208B49E3B6366356C791EBC0"
+        port_id: "4"
+      -
+        component_id: "cmp_3CF7121E91D14723AD9160F821A2D346"
+        port_id: "1"
+      -
+        component_id: "cmp_4D4730001F384A42BFC92DFCA2579AB3"
+        port_id: "1"
+      -
+        component_id: "cmp_93C2BCF793C94786A2C7186DB58D0DF5"
+        port_id: "2"
+      -
+        component_id: "cmp_B3041667679342EBA87AEBBF3A1442CD"
+        port_id: "EP"
+      -
+        component_id: "cmp_B3041667679342EBA87AEBBF3A1442CD"
+        port_id: "GND"
+      -
+        component_id: "cmp_B5A4755A08564C91BF6511822576C440"
+        port_id: "1"
+      -
+        component_id: "cmp_BFBA11DD261042F380C4E2326337987C"
+        port_id: "2"
+      -
+        component_id: "cmp_D471DFE198854394B50666F1E966A06C"
+        port_id: "1"
+    id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    name: "GND"
+    provenance:
+      -
+        page: 10
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 uses matching parallel-bar ground symbols at C1, U1 GND, R2, and C2."
+        source: "ai_inference"
+      -
+        page: 3
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | The pin table requires the exposed thermal pad to be soldered and connected to GND."
+        source: "ai_inference"
+      -
+        reference: "Connectivity edited after import; source evidence describes the original circuit."
+        source: "user"
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    source_net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+  -
+    electrical:
+      maximum_current:
+        provenance:
+          page: 10
+          reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 connects R1, R3, and C2 to the 1.2 V output rail. The illustrated TPS82085 is rated at 3 A; the pin-to-pin and BOM-to-BOM compatible TPS82084 is rated at 2 A."
+          source: "ai_inference"
+        value: "2A"
+      nominal_voltage:
+        provenance:
+          page: 10
+          reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 connects R1, R3, and C2 to the 1.2 V output rail. The illustrated TPS82085 is rated at 3 A; the pin-to-pin and BOM-to-BOM compatible TPS82084 is rated at 2 A."
+          source: "ai_inference"
+        value: "1.2V"
+    endpoints:
+      -
+        component_id: "cmp_2A8EAB65208B49E3B6366356C791EBC0"
+        port_id: "1"
+      -
+        component_id: "cmp_73586E24F1C44C6C85B0705C2B1A0332"
+        port_id: "1"
+      -
+        component_id: "cmp_B3041667679342EBA87AEBBF3A1442CD"
+        port_id: "VOUT"
+      -
+        component_id: "cmp_BFBA11DD261042F380C4E2326337987C"
+        port_id: "1"
+    id: "net_DA917CD3922D489F87CB2755C4A9E9A5"
+    name: "VOUT"
+    provenance:
+      -
+        page: 10
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 connects R1, R3, and C2 to the 1.2 V output rail. The illustrated TPS82085 is rated at 3 A; the pin-to-pin and BOM-to-BOM compatible TPS82084 is rated at 2 A."
+        source: "ai_inference"
+      -
+        reference: "Connectivity edited after import; source evidence describes the original circuit."
+        source: "user"
+    routing_intent:
+      keep_short: false
+      priority: "normal"
+      target_current:
+        provenance:
+          page: 10
+          reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 block is labeled TPS82085. Section 8.1 states that TPS82084 uses the same pins and BOM and differs in rated output current. | rated 2 A × 1.5 safety factor"
+          source: "ai_inference"
+        value: "3A"
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    source_net_id: "net_DA917CD3922D489F87CB2755C4A9E9A5"
+  -
+    endpoints:
+      -
+        component_id: "cmp_2A8EAB65208B49E3B6366356C791EBC0"
+        port_id: "5"
+      -
+        component_id: "cmp_93C2BCF793C94786A2C7186DB58D0DF5"
+        port_id: "1"
+      -
+        component_id: "cmp_B3041667679342EBA87AEBBF3A1442CD"
+        port_id: "EN"
+      -
+        component_id: "cmp_B3041667679342EBA87AEBBF3A1442CD"
+        port_id: "VIN"
+    id: "net_EAE6B3FD19594C85A2DBF82257A2176A"
+    name: "VIN"
+    provenance:
+      -
+        page: 10
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 ties EN and the upper terminal of C1 directly to the VIN rail."
+        source: "ai_inference"
+      -
+        reference: "Connectivity edited after import; source evidence describes the original circuit."
+        source: "user"
+    routing_intent:
+      keep_short: false
+      priority: "normal"
+      target_current:
+        provenance:
+          page: 10
+          reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 block is labeled TPS82085. Section 8.1 states that TPS82084 uses the same pins and BOM and differs in rated output current. | rated 2 A × 1.5 safety factor"
+          source: "ai_inference"
+        value: "3A"
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    source_net_id: "net_EAE6B3FD19594C85A2DBF82257A2176A"
+sheets:
+  -
+    id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+    name: "1.6V Output Regulator"
+tuners:
+  -
+    components:
+      -
+        component_id: "cmp_73586E24F1C44C6C85B0705C2B1A0332"
+        default_value: 80600
+        proposed: 511000
+        quantity: "resistance"
+        role: "R_TOP"
+        series: "E96"
+        synced: 511000
+      -
+        component_id: "cmp_23BBE4E3270A419CAAE8A1C85D79BCEE"
+        default_value: 162000
+        proposed: 162000
+        quantity: "resistance"
+        recommended:
+          maximum: 180000
+        role: "R_BOTTOM"
+        series: "E96"
+        synced: 162000
+    constants:
+      -
+        name: "Nominal feedback reference voltage"
+        symbol: "V_FB"
+        unit: "V"
+        value: 0.8
+    description: "R1 connects VOUT to FB, and R2 connects FB to GND. With R2 fixed at 162 kΩ, the calculated R1 for a 1.2 V target is 81 kΩ. The fitted 80.6 kΩ resistor gives a nominal setpoint of about 1.198 V using the 0.8 V feedback reference. The recommended upper output-voltage limit depends on VIN and is not a fixed numeric limit. The TPS82084SILT is rated for up to 2 A, not the 3 A shown for the TPS82085 in Figure 5."
+    id: "tun_EEFDC9CCBDDA4559920422276808E702"
+    name: "Output voltage feedback resistor divider"
+    origin: "extracted"
+    parameter:
+      default_value: 1.2
+      name: "Output voltage"
+      recommended:
+        minimum: 0.8
+      symbol: "V_OUT"
+      target: 3.3
+      unit: "V"
+    provenance:
+      -
+        page: 10
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Figure 5 shows the 1.2 V target, R1 = 80.6 kΩ from VOUT to FB, and R2 = 162 kΩ from FB to GND. Table 3 fixes R2 at 162 kΩ for this example and selects R1 according to the output voltage. Section 8.1 documents pin-to-pin and BOM-to-BOM compatibility."
+        source: "ai_inference"
+      -
+        page: 11
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | Equation (3) gives VOUT = VFB × (1 + R1\/R2), with VFB = 0.8 V. Section 8.2.1.2.1 recommends that R2 not exceed 180 kΩ."
+        source: "ai_inference"
+      -
+        page: 4
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf | TPS82084 (2-A) \/ TPS82085 (3-A) High Efficiency\t Step-Down Converter MicroSiP Modules with Integrated\t Inductor datasheet (Rev. D) | revision: SLVSCN4D –OCTOBER 2014–REVISED JUNE 2019 | SHA256: 663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859 | The recommended output voltage range is 0.8 V to VIN, and the TPS82084 recommended output current range is 0 A to 2 A, subject to thermal derating."
+        source: "ai_inference"
+    relation: "V_OUT = V_FB * (1 + R_TOP \/ R_BOTTOM)"
+    solved_role: "R_TOP"
+    tolerance: 0.1
+version: "0.1"
+wires:
+  -
+    id: "wire_0C98E7C94EE849C2871E0246DC0AA585"
+    net_id: "net_EAE6B3FD19594C85A2DBF82257A2176A"
+    points:
+      -
+        x: -320
+        y: -220
+      -
+        x: -280
+        y: -220
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_1AA31061DA644D918138AE46644FCFA4"
+    net_id: "net_EAE6B3FD19594C85A2DBF82257A2176A"
+    points:
+      -
+        x: -180
+        y: -180
+      -
+        x: -200
+        y: -180
+      -
+        x: -200
+        y: -220
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_1BA997FAC5E2453E87B19DB2423C1E1D"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    points:
+      -
+        x: 40
+        y: -40
+      -
+        x: 40
+        y: -20
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_1BE21A9C961B45468C20345B8C960592"
+    net_id: "net_DA917CD3922D489F87CB2755C4A9E9A5"
+    points:
+      -
+        x: 200
+        y: -220
+      -
+        x: 140
+        y: -220
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_224FF8188CD64BB8AB6C50014BF9A3A0"
+    net_id: "net_DA917CD3922D489F87CB2755C4A9E9A5"
+    points:
+      -
+        x: 40
+        y: -200
+      -
+        x: 40
+        y: -220
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_368DCF461599495FB4DE1044FFD29971"
+    net_id: "net_EAE6B3FD19594C85A2DBF82257A2176A"
+    points:
+      -
+        x: 260
+        y: -60
+      -
+        x: 300
+        y: -60
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_389484882458423894F563666FE1798C"
+    net_id: "net_79325F350CDC4EC0ABFF44DAE8F80664"
+    points:
+      -
+        x: -20
+        y: -60
+      -
+        x: 0
+        y: -60
+      -
+        x: 0
+        y: -120
+      -
+        x: 20
+        y: -120
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_58BDF36F8ABF4FCF9E6D997AEE9F980F"
+    net_id: "net_79325F350CDC4EC0ABFF44DAE8F80664"
+    points:
+      -
+        x: 40
+        y: -80
+      -
+        x: 40
+        y: -100
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_69E87E226AA04C4790625E7D81F6D3BA"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    points:
+      -
+        x: -200
+        y: -60
+      -
+        x: -200
+        y: -20
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_6A3187D40375435A89D31D8B0BFC9FF8"
+    net_id: "net_79325F350CDC4EC0ABFF44DAE8F80664"
+    points:
+      -
+        x: 40
+        y: -160
+      -
+        x: 40
+        y: -120
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_6ED84100A4FC4C6E9416D7C0BFCD54FA"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    points:
+      -
+        x: 300
+        y: -180
+      -
+        x: 220
+        y: -180
+      -
+        x: 220
+        y: -160
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_75C1E88BCEC74C1C8C90FAEA5C63C8FC"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    points:
+      -
+        x: 220
+        y: -160
+      -
+        x: 220
+        y: -100
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_77B4C0A0E5AE422591BD0EA4A5F31904"
+    net_id: "net_79325F350CDC4EC0ABFF44DAE8F80664"
+    points:
+      -
+        x: 40
+        y: -100
+      -
+        x: 40
+        y: -80
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_7976094FD69F40F2981B24928C53FB34"
+    net_id: "net_EAE6B3FD19594C85A2DBF82257A2176A"
+    points:
+      -
+        x: -280
+        y: -220
+      -
+        x: -200
+        y: -220
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_87C4B289C56C485685FEDC66C95BE837"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    points:
+      -
+        x: -180
+        y: -80
+      -
+        x: -200
+        y: -80
+      -
+        x: -200
+        y: -60
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_9C7FBBE3E673486990852957B60C4764"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    points:
+      -
+        x: 220
+        y: -100
+      -
+        x: 300
+        y: -100
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_AB548BFEFE8346169F2F8A1ADB46C746"
+    net_id: "net_DA917CD3922D489F87CB2755C4A9E9A5"
+    points:
+      -
+        x: -20
+        y: -220
+      -
+        x: 40
+        y: -220
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_AD2FAB06A9E149C7BF1646A87837CFF4"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    points:
+      -
+        x: -180
+        y: -60
+      -
+        x: -200
+        y: -60
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_CBA63B7684AF4B1C892FEA7ECDB0A4B5"
+    net_id: "net_DA917CD3922D489F87CB2755C4A9E9A5"
+    points:
+      -
+        x: 140
+        y: -200
+      -
+        x: 140
+        y: -220
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_CD24158FAF554A59A2A21BEC307C11A3"
+    net_id: "net_79325F350CDC4EC0ABFF44DAE8F80664"
+    points:
+      -
+        x: 40
+        y: -120
+      -
+        x: 40
+        y: -100
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_D35CDE92153440B78EC1E70EC7E64F13"
+    net_id: "net_DA917CD3922D489F87CB2755C4A9E9A5"
+    points:
+      -
+        x: 200
+        y: -220
+      -
+        x: 300
+        y: -220
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_D758CFD5BA0A4DC8912613334674E596"
+    net_id: "net_79325F350CDC4EC0ABFF44DAE8F80664"
+    points:
+      -
+        x: 40
+        y: -100
+      -
+        x: 40
+        y: -120
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_DE23AFDAC1CD4A3FA4FF1FD3D0547662"
+    net_id: "net_EAE6B3FD19594C85A2DBF82257A2176A"
+    points:
+      -
+        x: -280
+        y: -200
+      -
+        x: -280
+        y: -220
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_DF19B871BB524F9882E5C4EB865EE0CE"
+    net_id: "net_79325F350CDC4EC0ABFF44DAE8F80664"
+    points:
+      -
+        x: 40
+        y: -120
+      -
+        x: 20
+        y: -120
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_EDEE949AAD1D4B6B807AA30589448A76"
+    net_id: "net_C8143EF58B9D45F5A4CEB988C126610A"
+    points:
+      -
+        x: 220
+        y: -60
+      -
+        x: 220
+        y: -100
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_EF5E1FDD020E4EEE8C2F0795FD9E19A5"
+    net_id: "net_EAE6B3FD19594C85A2DBF82257A2176A"
+    points:
+      -
+        x: -180
+        y: -220
+      -
+        x: -200
+        y: -220
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"
+  -
+    id: "wire_F4862E107CC24827B112B7E4456A32A0"
+    net_id: "net_DA917CD3922D489F87CB2755C4A9E9A5"
+    points:
+      -
+        x: 40
+        y: -220
+      -
+        x: 140
+        y: -220
+    sheet_id: "sheet_7CB02E0E28CD4D9BB257A15E21BADB6F"

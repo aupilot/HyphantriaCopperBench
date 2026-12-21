@@ -1,0 +1,58 @@
+auto_layout:
+  add_mounting_holes: false
+  ai_use: "intents"
+  allow_diagonal_rotations: false
+  allow_moving_unlocked_parts: true
+  allow_vias_under_components: true
+  choose_starting_layout: true
+  density: "low"
+  effort: "normal"
+  lock_existing_routes: false
+  mounting_hole_size: "M2.5"
+  place_connectors: true
+  preserve_unlocked_connectors: true
+  reuse_channels: true
+format: "eda-constraints"
+pcb:
+  allowed_temperature_rise: 20
+  designator_height: "1mm"
+  dfm:
+    min_annular_ring: "0.15mm"
+    min_clearance: "0.15mm"
+    min_copper_to_edge: "0.2mm"
+    min_hole_size: "0.15mm"
+    min_hole_to_hole: "0.2mm"
+    min_silk_line_width: "0.15mm"
+    min_silk_text_height: "1mm"
+    min_silk_to_copper: "0.15mm"
+    min_solder_mask_web: "0.1mm"
+    min_track_width: "0.15mm"
+    preferred_clearance: "0.25mm"
+    preferred_track_width: "0.25mm"
+  solder_mask_expansion: "0.01mm"
+  via_types:
+    -
+      diameter: "0.55mm"
+      drill: "0.25mm"
+      id: "viatype_66AAAFDE883D47E8ABAE91D2115ACCF8"
+      tented_bottom: false
+      tented_top: false
+    -
+      diameter: "0.9mm"
+      drill: "0.5mm"
+      id: "viatype_1D2AC5213DC2444EBE6F8E6035DBA81F"
+      tented_bottom: false
+      tented_top: false
+    -
+      diameter: "0.25mm"
+      drill: "0.15mm"
+      id: "viatype_B4FFC1A97B384FECB439170613CD3E78"
+      tented_bottom: false
+      tented_top: false
+    -
+      diameter: "0.55mm"
+      drill: "0.25mm"
+      id: "viatype_89AB0EBD7C964D19A5795D9EE9144A8A"
+      tented_bottom: true
+      tented_top: true
+version: "0.1"

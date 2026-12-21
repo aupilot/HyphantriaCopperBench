@@ -43,8 +43,10 @@ Board B has a real problem. A 0.25 mm track carrying 3 A runs hot and loses volt
 
 ### What CopperBench found
 
+Board A is included as [`examples/Reg.pcbd`](examples/Reg.pcbd), so you can reproduce its 9.03:
+
 ```bash
-copperbench Reg.pcbd
+copperbench examples/Reg.pcbd
 ```
 
 On board B, CopperBench raises a **major** finding, and the first two **Fix first** items point straight at the track:
@@ -147,6 +149,12 @@ swift build -c release
 
 ```bash
 .build/release/copperbench path/to/board.pcbd
+```
+
+To try it on the regulator from the example above:
+
+```bash
+.build/release/copperbench examples/Reg.pcbd
 ```
 
 Build details for macOS and Linux are in [COMPILE.md](COMPILE.md). Every option, metric, importer detail and how the rubric was calibrated is in the **[reference](docs/REFERENCE.md)**.

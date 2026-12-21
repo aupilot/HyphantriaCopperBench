@@ -1,0 +1,259 @@
+{
+  "builder" : 10,
+  "method" : "features",
+  "notes" : [
+
+  ],
+  "offset" : [
+    0,
+    0
+  ],
+  "quarterTurns" : 0,
+  "reading" : {
+    "anchors" : [
+      {
+        "values" : [
+          2.8,
+          3,
+          2,
+          2.5
+        ],
+        "view" : "V1"
+      },
+      {
+        "values" : [
+          1.33,
+          0.08
+        ],
+        "view" : "V2"
+      },
+      {
+        "values" : [
+          1.1,
+          1.9,
+          1.95,
+          0.65
+        ],
+        "view" : "V3"
+      }
+    ],
+    "cavities" : [
+
+    ],
+    "colour" : "black",
+    "features" : [
+      {
+        "centre" : [
+          0,
+          0,
+          0.2175
+        ],
+        "kind" : "box",
+        "material" : "body",
+        "size" : [
+          2.8,
+          3,
+          0.385
+        ]
+      },
+      {
+        "centre" : [
+          0,
+          0,
+          0.87
+        ],
+        "kind" : "box",
+        "material" : "body",
+        "size" : [
+          2,
+          2.5,
+          0.92
+        ]
+      },
+      {
+        "centre" : [
+          -1.1,
+          0.975,
+          0.0125
+        ],
+        "kind" : "box",
+        "material" : "metal",
+        "size" : [
+          0.5,
+          0.4,
+          0.025
+        ]
+      },
+      {
+        "centre" : [
+          -1.1,
+          0.325,
+          0.0125
+        ],
+        "kind" : "box",
+        "material" : "metal",
+        "size" : [
+          0.5,
+          0.4,
+          0.025
+        ]
+      },
+      {
+        "centre" : [
+          -1.1,
+          -0.325,
+          0.0125
+        ],
+        "kind" : "box",
+        "material" : "metal",
+        "size" : [
+          0.5,
+          0.4,
+          0.025
+        ]
+      },
+      {
+        "centre" : [
+          -1.1,
+          -0.975,
+          0.0125
+        ],
+        "kind" : "box",
+        "material" : "metal",
+        "size" : [
+          0.5,
+          0.4,
+          0.025
+        ]
+      },
+      {
+        "centre" : [
+          1.1,
+          -0.975,
+          0.0125
+        ],
+        "kind" : "box",
+        "material" : "metal",
+        "size" : [
+          0.5,
+          0.4,
+          0.025
+        ]
+      },
+      {
+        "centre" : [
+          1.1,
+          -0.325,
+          0.0125
+        ],
+        "kind" : "box",
+        "material" : "metal",
+        "size" : [
+          0.5,
+          0.4,
+          0.025
+        ]
+      },
+      {
+        "centre" : [
+          1.1,
+          0.325,
+          0.0125
+        ],
+        "kind" : "box",
+        "material" : "metal",
+        "size" : [
+          0.5,
+          0.4,
+          0.025
+        ]
+      },
+      {
+        "centre" : [
+          1.1,
+          0.975,
+          0.0125
+        ],
+        "kind" : "box",
+        "material" : "metal",
+        "size" : [
+          0.5,
+          0.4,
+          0.025
+        ]
+      },
+      {
+        "centre" : [
+          0,
+          0,
+          0.0125
+        ],
+        "kind" : "box",
+        "material" : "metal",
+        "size" : [
+          1.1,
+          1.9,
+          0.025
+        ]
+      },
+      {
+        "centre" : [
+          -0.55,
+          0.95,
+          0.0125
+        ],
+        "kind" : "pocket",
+        "rotation" : 45,
+        "size" : [
+          0.353553,
+          0.353553,
+          0.025
+        ]
+      }
+    ],
+    "inches" : false,
+    "notes" : [
+      "TPS82084SILT by Texas Instruments, package SIL0008C. Source: datasheet SLVSCN4D (Rev. D), page 20, package outline 4221448\/D.",
+      "The 1.33 mm seating height is a maximum from datum C, not a nominal height. The 0.08 mm callout in V2 is a surface-profile tolerance relative to datum C, not a layer thickness.",
+      "The body width and length are the midpoints of the printed limits. The upper body's 2.0 × 2.5 mm dimensions are reference values. The side view does not dimension the layer split or contact thickness; the model approximates both while preserving the 1.33 mm maximum envelope.",
+      "Package terminals are 0.50 × 0.40 mm nominal, distinct from the supplied 0.60 × 0.50 mm PCB lands. The exposed package pad is 1.10 × 1.90 mm nominal and must be soldered to the PCB.",
+      "Pin 1 is at the upper left in V1 and the lower left in V3. The 45° × 0.25 mm reference chamfer identifies pin 1 on the exposed thermal pad; in footprint coordinates it is at the negative-X, positive-Y corner."
+    ],
+    "pin1" : {
+      "side" : "left",
+      "view" : "V1"
+    },
+    "regionColours" : [
+
+    ],
+    "seatingHeight" : 1.33,
+    "views" : [
+      {
+        "broken" : false,
+        "id" : "V1",
+        "role" : "top",
+        "section" : false
+      },
+      {
+        "boardSide" : "bottom",
+        "broken" : false,
+        "id" : "V2",
+        "role" : "front",
+        "section" : false
+      },
+      {
+        "broken" : false,
+        "id" : "V3",
+        "role" : "bottom",
+        "section" : false
+      }
+    ]
+  },
+  "source" : {
+    "document" : "663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859",
+    "page" : 20
+  },
+  "views" : [
+
+  ]
+}
