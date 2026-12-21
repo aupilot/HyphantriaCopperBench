@@ -5,6 +5,9 @@ import Foundation
 import Intent
 import Report
 import Scoring
+#if os(Windows)
+import WinSDK
+#endif
 
 // Exit codes: 0 success; 1 board score below --min-score; 2 import, input or usage error;
 // 3 invalid rubric or intent file.
@@ -107,9 +110,24 @@ if let i = arguments.firstIndex(where: { $0 == "--color" || $0 == "--colour" || 
         let environment = ProcessInfo.processInfo.environment
         if let v = environment["NO_COLOR"], !v.isEmpty { return .plain }
         if environment["TERM"] == "dumb" { return .plain }
+        #if os(Windows)
+        return Style(colour: enableVirtualTerminal(descriptor))
+        #else
         return Style(colour: isatty(descriptor) != 0)
+        #endif
     }
 }
+
+#if os(Windows)
+/// Whether the descriptor is a console that now shows ANSI colour: Windows consoles do only with virtual-terminal
+/// processing on. False for a pipe or file, whose handle has no console mode.
+func enableVirtualTerminal(_ descriptor: Int32) -> Bool {
+    let handle = GetStdHandle(descriptor == 2 ? STD_ERROR_HANDLE : STD_OUTPUT_HANDLE)
+    var mode: DWORD = 0
+    guard GetConsoleMode(handle, &mode) else { return false }
+    return SetConsoleMode(handle, mode | DWORD(ENABLE_VIRTUAL_TERMINAL_PROCESSING))
+}
+#endif
 
 if arguments.contains(where: { $0 == "--help" || $0 == "-h" }) {
     print(usage, terminator: "")

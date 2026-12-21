@@ -418,7 +418,6 @@ struct KiCadBoardBuilder {
 
     func footprintPads(_ fp: SExpr, ref: String) -> [Pad] {
         let place = Self.placement(fp)
-        let fpAngle = fp["at"]?.double(3) ?? 0
         let all = fp.all("pad")
         var result: [Pad] = []
         var unnumbered = 0
@@ -426,7 +425,8 @@ struct KiCadBoardBuilder {
             let number = pad.string(1) ?? ""
             let type = pad.string(2) ?? "smd", shape = pad.string(3) ?? "rect"
             guard let at = pad["at"], let x = at.double(1), let y = at.double(2) else { continue }
-            let angle = at.double(3) ?? fpAngle
+            // A pad's angle is its board angle, the footprint's included; KiCad leaves it out when it is 0.
+            let angle = at.double(3) ?? 0
             let position = place(MM(x, y))
             let centre = MM(Double(position.x) / 1e6, Double(position.y) / 1e6)
             let drill = Self.drill(pad["drill"])

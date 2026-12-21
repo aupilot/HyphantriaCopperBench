@@ -137,6 +137,8 @@ public enum Assess {
         let os = "macos"
         #elseif os(Linux)
         let os = "linux"
+        #elseif os(Windows)
+        let os = "windows"
         #else
         let os = "other"
         #endif

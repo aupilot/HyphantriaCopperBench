@@ -110,6 +110,23 @@ private func box(_ points: [Point]) -> (min: Point, max: Point) {
         #expect(j2.shapes.first?.layers == ["F.Cu", "In1.Cu", "B.Cu"] && j2.pin == "Pin_2")
     }
 
+    @Test func padWithoutAngleIsUnturnedOnTheBoard() throws {
+        // D1 turned -90°, its pad written with no angle: the pad's board angle is 0, so the 0.8 × 1.15 rect stays
+        // upright (a pad turned with its footprint is written with the footprint's angle, as R1's are above).
+        let board = """
+        (kicad_pcb (version 20260206) (generator "pcbnew") (generator_version "10.0")
+          (layers (0 "F.Cu" signal) (2 "B.Cu" signal) (25 "Edge.Cuts" user))
+          (net 0 "")
+          (footprint "Diode_SMD:SOD-123" (layer "F.Cu") (at 10 10 -90)
+            (property "Reference" "D1" (at 0 0 -90) (layer "F.SilkS"))
+            (pad "1" smd rect (at -1.75 0) (size 0.8 1.15) (layers "F.Cu" "F.Mask" "F.Paste") (net "A"))))
+        """
+        let pad = try #require(try read(board).pads.first { $0.name == "D1.1" })
+        #expect(pad.position == p(10, 8.25))
+        let corners = box(try #require(pad.shapes.first).shape.core)
+        #expect(corners.min == p(9.6, 7.675) && corners.max == p(10.4, 8.825))
+    }
+
     @Test func readsCopper() throws {
         let b = try read(kicad9, project: project)
         let arc = b.tracks.filter(\.arc)

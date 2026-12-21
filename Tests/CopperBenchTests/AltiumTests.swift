@@ -264,6 +264,19 @@ private func mil(_ v: Double) -> Int64 { Int64((v * 25_400).rounded()) }
         #expect(throws: AltiumImportError.self) { try AltiumImporter.board(pcbDoc: compoundFile([("Nets6", [])]), named: "x.PcbDoc") }
     }
 
+    @Test func projectPathsOnEachPlatform() {
+        #expect(AltiumImporter.isAbsolute("/boards/Main.PcbDoc", windows: false))
+        #expect(!AltiumImporter.isAbsolute("C:/boards/Main.PcbDoc", windows: false), "a drive is not a path off Windows")
+        #expect(!AltiumImporter.isAbsolute("PCB/Main.PcbDoc", windows: false))
+        #expect(AltiumImporter.isAbsolute("C:/boards/Main.PcbDoc", windows: true))
+        #expect(AltiumImporter.isAbsolute("d:/Main.PcbDoc", windows: true))
+        #expect(AltiumImporter.isAbsolute("//server/share/Main.PcbDoc", windows: true))
+        #expect(AltiumImporter.isAbsolute("/boards/Main.PcbDoc", windows: true), "rooted on the current drive")
+        #expect(!AltiumImporter.isAbsolute("PCB/Main.PcbDoc", windows: true))
+        #expect(!AltiumImporter.isAbsolute("C:Main.PcbDoc", windows: true), "drive-relative stays with the project")
+        #expect(!AltiumImporter.isAbsolute("1:/Main.PcbDoc", windows: true))
+    }
+
     @Test func locatesBoardsAndAssesses() async throws {
         // Inside the package's own build folder, which nothing else reads.
         let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()

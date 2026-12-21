@@ -34,6 +34,26 @@ The binary is `.build/release/copperbench`. For a binary that runs on machines w
 swift build -c release --static-swift-stdlib
 ```
 
+## Windows
+
+> Windows builds have not been run yet. The code avoids Apple-only APIs, so they are expected to work; please report any failure.
+
+Install a Swift 6 toolchain and the Visual Studio Build Tools (with the Windows SDK) by following [swift.org/install/windows](https://www.swift.org/install/windows/). Then, in a new terminal:
+
+```powershell
+swift build -c release
+```
+
+The binary is `.build\release\copperbench.exe`. It needs the Swift runtime DLLs, which the toolchain installs. To run it on a machine without Swift, try linking the runtime statically:
+
+```powershell
+swift build -c release --static-swift-stdlib
+```
+
+If your toolchain cannot link it statically, ship `copperbench.exe` in a zip together with the runtime DLLs from the toolchain's `Runtimes\<version>\usr\bin` folder (under `%LOCALAPPDATA%\Programs\Swift`).
+
+Colour output needs a console that understands ANSI escape codes, such as Windows Terminal or Windows 10 and later; use `--color never` otherwise.
+
 ## Running
 
 ```bash

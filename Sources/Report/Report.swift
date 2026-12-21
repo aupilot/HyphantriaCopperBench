@@ -9,7 +9,7 @@ public enum CopperBench {
     public static let name = "copperbench"
     /// The name printed for people.
     public static let displayName = "Hyphantria CopperBench"
-    public static let version = "0.5.1"
+    public static let version = "0.5.2"
     /// Version of the report's JSON layout.
     public static let schema = "copperbench.report/0.5"
 }

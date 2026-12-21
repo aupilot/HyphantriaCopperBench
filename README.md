@@ -157,7 +157,7 @@ To try it on the regulator from the example above:
 .build/release/copperbench examples/Reg.pcbd
 ```
 
-Build details for macOS and Linux are in [COMPILE.md](COMPILE.md). Every option, metric, importer detail and how the rubric was calibrated is in the **[reference](docs/REFERENCE.md)**.
+Build details for macOS, Linux and Windows are in [COMPILE.md](COMPILE.md). Every option, metric, importer detail and how the rubric was calibrated is in the **[reference](docs/REFERENCE.md)**.
 
 ## Part of Hyphantria
 

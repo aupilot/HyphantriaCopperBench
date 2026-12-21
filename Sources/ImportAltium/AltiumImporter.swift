@@ -64,11 +64,28 @@ public enum AltiumImporter {
             guard parts.count == 2, parts[0].trimmingCharacters(in: .whitespaces).caseInsensitiveCompare("DocumentPath") == .orderedSame else { continue }
             let path = parts[1].trimmingCharacters(in: .whitespaces).replacingOccurrences(of: "\\", with: "/")
             guard path.lowercased().hasSuffix(".pcbdoc") else { continue }
-            let board = path.hasPrefix("/") ? URL(fileURLWithPath: path) : folder.appendingPathComponent(path)
+            let board = isAbsolute(path) ? URL(fileURLWithPath: path) : folder.appendingPathComponent(path)
             if FileManager.default.fileExists(atPath: board.path), !result.contains(board) { result.append(board) }
         }
         return result
     }
+
+    /// Whether a project path, its backslashes already turned to slashes, is absolute. Altium writes Windows paths:
+    /// on Windows a drive (`C:/…`) or share (`//server/…`) is absolute too; elsewhere neither can name a file, so
+    /// they stay relative to the project, where they are not found.
+    static func isAbsolute(_ path: String, windows: Bool = onWindows) -> Bool {
+        if path.hasPrefix("/") { return true }
+        guard windows else { return false }
+        let c = Array(path.utf8.prefix(3))
+        guard c.count == 3, c[1] == UInt8(ascii: ":"), c[2] == UInt8(ascii: "/") else { return false }
+        return (UInt8(ascii: "a")...UInt8(ascii: "z")).contains(c[0] | 0x20)
+    }
+
+    #if os(Windows)
+    static let onWindows = true
+    #else
+    static let onWindows = false
+    #endif
 
     /// Whether the input names Altium boards: a compound file named `.PcbDoc`, a project or folder listing any.
     public static func canImport(_ url: URL) -> Bool {
