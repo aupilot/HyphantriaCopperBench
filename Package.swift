@@ -18,7 +18,11 @@ let package = Package(
             path: "\(vendor)/HyphantriaClipper",
             exclude: ["Clipper2/LICENSE"],
             sources: ["PCBClipper.cpp", "Clipper2/src/clipper.engine.cpp", "Clipper2/src/clipper.offset.cpp"],
-            cxxSettings: [.headerSearchPath("Clipper2/include")]
+            cxxSettings: [
+                .headerSearchPath("Clipper2/include"),
+                // Visual Studio's C++ library refuses a clang older than the one it was released with; Swift's is.
+                .define("_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH", .when(platforms: [.windows])),
+            ]
         ),
         .target(name: "HyphantriaCore", dependencies: ["HyphantriaClipper", "CopperHash"], path: "\(vendor)/HyphantriaCore"),
         .target(name: "HyphantriaSerialization", dependencies: ["HyphantriaCore"], path: "\(vendor)/HyphantriaSerialization"),
