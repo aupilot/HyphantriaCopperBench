@@ -77,7 +77,7 @@ With the wide track, board A's major finding is gone. What remains is fine-tunin
 
 ## What it checks
 
-CopperBench scores seven categories. Each is made of metrics measured on individual **objects**: a net, a part, a diff pair or a fab rule. Scores roll up from metric to object, then to category, then to the board. Each step is a **weighted power mean** that punishes weak spots, so one bad net can't hide behind a hundred good ones, and one bad category can't hide behind six good ones.
+CopperBench scores seven categories. Each is made of metrics measured on individual **objects**: a net, a part, a diff pair or a fab rule. Scores roll up from metric to object, then to category, then to the board. Each step is a **weighted power mean**, which gives weak spots extra influence: with equal weights, one object at 0 among nine at 10 gives 5.5, where a plain average gives 9. A single failure still fades on a big board (among ninety-nine at 10 it gives 9.3), so every weak object also gets its own finding, and **Fix first** ranks what to fix.
 
 Before scoring, CopperBench infers each net's and part's role from the design: power rail, ground, switch node, clock, diff pair, high-speed, current sense, sensitive analog, decoupling cap, heat source and so on. Each net's expected current is inferred as well, from declared ratings, fuses, shunts and regulator outputs. Roles and currents are written to an intent file that you can correct. Important objects weigh more: a 5 A rail counts more than a signal, and a diff pair more than a GPIO.
 

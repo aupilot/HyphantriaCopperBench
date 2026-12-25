@@ -283,7 +283,7 @@ Path lengths count tracks, via heights and those straight lines. Resistance uses
 
 **Temperature rise.**
 
-- A track run goes from pad, via, pour or branch to the next. It gets IPC-2221's rise for its width, capped by the conduction limit along its length, I²ρL²/(8kA²). A short neck into a pad or pour sheds its heat there, so it stays cool however thin it is.
+- A track run goes from pad, via, pour or branch to the next. It gets IPC-2221's rise for its width, capped by the conduction limit along its length, I²ρL²/(8kA²). A short neck between large copper features can lose substantial heat through its ends. The cap accounts approximately for that, where IPC-2221 alone, which ignores length, tends to overstate the rise. The rise still grows as the neck gets thinner.
 - A via uses IPC-2221 on its barrel, as via current calculators do. Vias within 1.5 mm of each other that join the same layers share the current.
 
 **Board physics.** Copper and dielectric thicknesses come from the board's stackup. One dielectric without a thickness, typically the core, takes what the board thickness leaves for it. Anything else the stackup does not give comes from the rubric's defaults, or inner layers are spread evenly. The report lists every such assumption under `score.assumptions`, and the summary prints them on an "Assumed" line.

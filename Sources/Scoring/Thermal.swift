@@ -241,8 +241,8 @@ enum Thermal: CategoryEvaluator {
     /// The hottest track run or via on the net's current paths, at the current each carries in the drop estimate.
     ///
     /// - A run is a track chain between pads, vias, pours and branch points. Its rise is IPC-2221's, capped by what
-    ///   conduction along the run to the copper at its two ends allows: a short neck into a pad or pour sheds its heat
-    ///   there and stays cool however thin it is.
+    ///   conduction along the run to the copper at its two ends allows: a short neck into a pad or pour loses heat
+    ///   there, which IPC-2221 ignores. The cap still rises as the neck gets thinner.
     /// - A via uses IPC-2221 on its barrel, as via current calculators do. Vias side by side within `groupRadius`
     ///   that join the same layers share their current.
     static func temperatureRise(_ net: String, _ cls: CurrentClass, groupRadius: Double, _ index: BoardIndex) -> Measurement? {
