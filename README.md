@@ -163,6 +163,12 @@ Build details for macOS, Linux and Windows are in [COMPILE.md](COMPILE.md). Ever
 
 CopperBench is part of the **[Hyphantria](https://hyphantria.com)** project. It doesn't depend on Hyphantria boards, though: KiCad and Altium layouts are scored the same way.
 
+Hyphantria is a native Mac app for designing circuit boards, from schematic to manufacturing files. It covers schematic capture, reusable sheets, PCB layout, hand routing and design checks, and it opens existing Altium Designer and KiCad projects. Version history shows what changed in the design between two versions, not just which files are different.
+
+It is built to take over the repetitive parts of the job. AI can create a component's symbol and footprint from a part number or datasheet, and turn a reference design or a scan of a hand-drawn circuit into an editable schematic. Tuners recalculate component values from the design equations when you change a target such as the output voltage. Generic resistors and capacitors can be matched to real manufacturer parts from supplier stock.
+
+Auto Layout places and routes the board together: it tries several starting layouts, routes them, then refines the placement. This runs locally on your Mac. Hyphantria is still in active development, and a preview build is [free to try](https://hyphantria.com/download/). The AI features need your own API account with a provider such as Anthropic or OpenAI.
+
 ## License
 
 CopperBench is released under the [GNU Affero General Public License v3.0](LICENSE).
