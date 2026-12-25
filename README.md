@@ -24,7 +24,7 @@ So there was no fair way to compare an autorouter with a human, one AI router wi
 
 The circuit is a 3 A buck regulator on a 20 × 20 mm, 2-layer board. All of its output current flows along `VOUT` from the regulator to the connector.
 
-<p align="center"><img src="docs/images/schematic.png" width="720" alt="Schematic: TPS82084 buck regulator, feedback divider, input and output capacitors, 5-pin connector"></p>
+<p align="center"><img src="docs/images/schematic.png" width="720" alt="Schematic: TPS82085 buck regulator, feedback divider, input and output capacitors, 5-pin connector"></p>
 
 It was routed twice, with the same parts and placement. Both boards are **100% routed** and use the same number of vias. The only real difference is the `VOUT` track:
 

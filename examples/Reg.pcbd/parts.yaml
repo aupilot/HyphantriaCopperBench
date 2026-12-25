@@ -1,6 +1,6 @@
 devices:
   -
-    id: "dev_007871FB9E69469783D76F4673EBB7E0"
+    id: "dev_FE106585C77049A280F755BEC755C58F"
     layout_guidance:
       arrangement:
         -
@@ -70,7 +70,7 @@ devices:
       status: "extracted"
       vocabulary_version: 1
     local_symbol: true
-    name: "TPS82084"
+    name: "TPS82085"
     symbol:
       graphics:
         -
@@ -707,10 +707,10 @@ parts:
         value: "6.3V"
     version: 1
   -
-    device_id: "dev_007871FB9E69469783D76F4673EBB7E0"
-    id: "part_EF48B947F4E64D4896BAB2BFC2017C04"
+    device_id: "dev_FE106585C77049A280F755BEC755C58F"
+    id: "part_6BB4B932ECE64E84B44050415FE7DEC9"
     manufacturer: "Texas Instruments"
-    manufacturer_part_number: "TPS82084SILT"
+    manufacturer_part_number: "TPS82085SILT"
     model3d:
       alignment:
         score: 1
@@ -738,10 +738,10 @@ parts:
         - "8"
     provenance:
       -
-        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf, PDF page 23: The exact TPS82084SILT ordering row lists an 8-pin µSiP (SIL), 250 units, small tape and reel."
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82085.pdf, PDF page 23: The exact TPS82085SILT ordering row lists an 8-pin µSiP (SIL), 250 units, small tape and reel."
         source: "ai_inference"
       -
-        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82084.pdf, PDF page 21: The corresponding SIL0008C drawing supplies the solder-mask-defined PCB land pattern."
+        reference: "https:\/\/www.ti.com\/lit\/ds\/symlink\/tps82085.pdf, PDF page 21: The corresponding SIL0008C drawing supplies the solder-mask-defined PCB land pattern."
         source: "ai_inference"
       -
         reference: "https:\/\/www.ti.com\/lit\/ug\/slvuah5\/slvuah5.pdf?ts=1796012173827, PDF page 7: Figure 8, U1: left VIN 3\/4, EN, GND 5\/6, PAD; right VOUT, FB, PG, in top-to-bottom order."

@@ -5,12 +5,10 @@ documents:
   pcb: "pcb.yaml"
   schematic: "schematic.yaml"
 format: "eda-project"
-local_library_base_revisions:
-  part_EF48B947F4E64D4896BAB2BFC2017C04: "prj_C6888137D986497EAB2FB163C2C2496F"
 local_library_definition_i_ds:
-  - "dev_007871FB9E69469783D76F4673EBB7E0"
+  - "dev_FE106585C77049A280F755BEC755C58F"
   - "fp_sil0008c_1-9"
-  - "part_EF48B947F4E64D4896BAB2BFC2017C04"
+  - "part_6BB4B932ECE64E84B44050415FE7DEC9"
   - "pkg_sil0008c_1-9"
 project:
   id: "prj_0AA579A991D744B9A7107B905C0B2ABA"
