@@ -142,6 +142,87 @@ private func design(extraPads: [Pad] = [], extraParts: [Component] = [], declare
         #expect(intent.parts["C8"]?.evidence.contains { $0.contains("bypasses its power stage") } == true)
     }
 
+    /// C9 sits beside a three-pin part on U2's rail, 20 mm from U2: the part it serves, or nil when it goes elsewhere.
+    private func served(by ref: String, value: String? = nil, mpn: String? = nil, footprint: String = "", pins: [String?] = [nil, nil, nil],
+                        types: [PinType?] = [nil, nil, nil], third: String = "GND") -> String? {
+        let board = design(extraPads: [
+            pad("\(ref).1", "Net 50", at: p(50, 0), pin: pins[0], type: types[0]),
+            pad("\(ref).2", "+5V_LOAD", at: p(50, 1), pin: pins[1], type: types[1]),
+            pad("\(ref).3", third, at: p(50, 2), pin: pins[2], type: types[2]),
+            pad("C9.1", "+5V_LOAD", at: p(51, 1)), pad("C9.2", "GND", at: p(51, 2)),
+        ], extraParts: [part(ref, nil, value: value, mpn: mpn, footprint: footprint), part("C9", .capacitor, value: "100nF")])
+        return IntentInference.infer(board).parts["C9"]?.decouples
+    }
+
+    @Test func threePinICWithNoClassIsServedByTheCapacitorBesideIt() {
+        // Any one clue will do: active pin types, regulator pin names, or a semiconductor package.
+        #expect(served(by: "REG1", footprint: "custom", pins: ["OUTPUT", "INPUT", "COMMON"], types: [.powerIn, .powerIn, .powerIn]) == "REG1.2")
+        #expect(served(by: "REG1", footprint: "custom", pins: ["OUT", "IN", "GND"], types: [.passive, .passive, .passive]) == "REG1.2")
+        #expect(served(by: "LV1", footprint: "custom", types: [.openDrain, .powerIn, .ground]) == "LV1.2")
+        for footprint in ["SOT23-3", "Pedals SMD:SOT23-3", "Package_TO_SOT_THT:TO-92_Inline", "SC-70", "DPAK"] {
+            #expect(served(by: "REG1", value: "78L05", footprint: footprint) == "REG1.2", "\(footprint)")
+        }
+    }
+
+    @Test func threePinPartsThatAreNotICsAreNotServed() {
+        // The capacitor goes to the nearest real IC pin instead, 11 mm away.
+        let elsewhere = "U2.6"
+        #expect(served(by: "RV1", value: "10k", footprint: "Potentiometer_THT:Bourns_3296W") == elsewhere)
+        #expect(served(by: "JP5", value: "Header, 3x1", footprint: "CON_SAMTEC_TSW-103-07-F-S") == elsewhere)
+        #expect(served(by: "SERVO1", footprint: "custom", pins: ["SIG", "VCC", "GND"], types: [.passive, .powerIn, .powerIn]) == elsewhere)
+        // Named as a header, it is a connector, and the capacitor filters it.
+        #expect(served(by: "SERVO1", footprint: "HDR-3", pins: ["SIG", "VCC", "GND"], types: [.passive, .powerIn, .powerIn]) == nil)
+        #expect(served(by: "FET1", value: "IRLML6402TRPbF", footprint: "SOT23") == elsewhere)
+        #expect(served(by: "M1", footprint: "SOT23", pins: ["G", "D", "S"]) == elsewhere)
+        #expect(served(by: "ZD1", mpn: "BAT54S", footprint: "SOT23") == elsewhere)
+        // No ground pin: a pass element, not a load.
+        #expect(served(by: "REG1", footprint: "SOT23", third: "Net 51") == elsewhere)
+    }
+
+    /// A part with an unfamiliar reference on +5V_LOAD, 20 mm from U2, with C9 beside it.
+    private func unfamiliar(_ ref: String, value: String? = nil, footprint: String = "", nets: [String], pins: [String]? = nil,
+                            type: PinType? = nil) -> DesignIntent {
+        let pads = nets.enumerated().map { i, net in
+            pad("\(ref).\(i + 1)", net, at: p(60, Double(i)), pin: pins?[i], type: type)
+        }
+        return IntentInference.infer(design(extraPads: pads + [pad("C9.1", "+5V_LOAD", at: p(61, 0)), pad("C9.2", "GND", at: p(61, 1))],
+                                            extraParts: [part(ref, nil, value: value, footprint: footprint), part("C9", .capacitor, value: "100nF")]))
+    }
+
+    @Test func connectorsWithUnfamiliarReferencesAreFiltered() {
+        let two = ["+5V_LOAD", "+5V_LOAD", "GND", "GND"], four = ["+5V_LOAD", "GND", "Net 60", "Net 61"]
+        let cases: [(String, DesignIntent)] = [
+            ("X10", unfamiliar("X10", value: "TERM BLK PCB LEVER 3.5MM 2POS", nets: two)),
+            ("BUS1", unfamiliar("BUS1", value: "BUSPCI_5V", nets: four, pins: ["+5V", "GND", "AD0", "AD1"], type: .bidirectional)),
+            ("EXT1", unfamiliar("EXT1", footprint: "OLIMEX_Connectors-FP:HN1x16", nets: four)),
+            ("DC", unfamiliar("DC", footprint: "J_JST-XH-02", nets: ["+5V_LOAD", "GND"])),
+            // Nothing names these; their pins tell.
+            ("X11", unfamiliar("X11", nets: two)),
+            ("EXT2", unfamiliar("EXT2", nets: four, pins: ["1", "2", "P3", "4"], type: .passive)),
+        ]
+        for (ref, intent) in cases {
+            #expect(intent.parts[ref]?.role == .connector, "\(ref)")
+            #expect(intent.parts["C9"]?.role == .filterCapacitor && intent.parts["C9"]?.decouples == nil, "\(ref)")
+        }
+    }
+
+    @Test func partsThatOnlyResembleConnectorsAreNotTaken() {
+        let four = ["+5V_LOAD", "GND", "Net 60", "Net 61"]
+        // A module with named pins, or with no pin data at all, is still served.
+        let module = unfamiliar("A1", nets: four, pins: ["VSYS", "GND", "GP0", "GP1"], type: .passive)
+        #expect(module.parts["A1"]?.role == nil && module.parts["C9"]?.decouples == "A1.1")
+        #expect(unfamiliar("A1", nets: four).parts["C9"]?.decouples == "A1.1")
+        // "3-terminal" is a regulator, not a terminal block.
+        let regulator = unfamiliar("REG1", value: "REG 3-TERMINAL 100MA", footprint: "SOT23-3", nets: ["+5V_LOAD", "GND", "Net 60"])
+        #expect(regulator.parts["REG1"]?.role == nil && regulator.parts["C9"]?.decouples == "REG1.1")
+        // A jumper and a resistor network are neither connector nor IC.
+        for intent in [unfamiliar("JP2", value: "Header, 2x2", nets: four),
+                       unfamiliar("RR1", nets: ["+5V_LOAD", "Net 60", "Net 61", "Net 62"], pins: ["COM", "1", "2", "3"], type: .passive)] {
+            #expect(intent.parts["JP2"]?.role == nil && intent.parts["RR1"]?.role == nil)
+            #expect(intent.parts["C9"]?.role == .decouplingCapacitor && intent.parts["C9"]?.decouples == "U2.6")
+        }
+    }
+
     @Test func oscillatorFoundByItsPins() {
         let board = design(extraPads: [
             pad("Z1.1", "OSC_EN", at: p(90, 0), pin: "EN"), pad("Z1.2", "GND", at: p(91, 0), pin: "GND"),

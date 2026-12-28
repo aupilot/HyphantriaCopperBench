@@ -51,6 +51,9 @@ enum PartTable {
     /// ESD and TVS protection arrays: their GND pin is not evidence that a net is ground.
     static let protectionPrefixes = ["TPD", "ESD", "PESD", "TVS", "SMBJ", "SMAJ", "SMF", "PRTR", "USBLC", "IP4", "RCLAMP", "SP05", "SRV05",
                                      "NUP", "CDSOT", "D3V3", "D5V0"]
+    /// Common three-lead transistors and diode pairs, which share their packages with small regulators.
+    static let discretePrefixes = ["2N", "BC8", "BC5", "BSS", "BSN", "MMBT", "PMV", "IRLML", "IRFML", "AO34", "SI23", "DMG", "DMN", "DMP", "FDN", "FDV",
+                                   "NTR", "BAT54", "BAT64", "BAV", "BAW", "BAS", "MMBD", "MMBZ"]
     static let referencePrefixes = ["REF", "LM4040", "LM4041", "LT6656", "LT1009", "LT1021", "ADR", "MAX607", "MAX6126", "TL431", "TLV431", "ISL21"]
     static let temperatureSensorPrefixes = ["TMP", "LM75", "LM35", "DS18B20", "MCP9808", "MCP970", "SHT", "HDC", "SI70", "NCT", "MAX3185", "MAX6675", "TC74", "ADT7"]
 }

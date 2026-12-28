@@ -55,6 +55,40 @@ enum Names {
         return names.sorted().joined(separator: ", ")
     }
 
+    /// Why a part whose reference prefix says nothing (X10, BUS1, EXT1) is a connector, or nil. Either its value, part
+    /// number or footprint says so, or its pins do: four pads or more on power and ground that join nothing else, or
+    /// that are all passive and named by number only. A capacitor beside it filters what it carries.
+    static func connectorClue(_ c: Component, _ pads: [Pad]) -> String? {
+        guard !isJumper(c) else { return nil }
+        for text in [c.value, c.mpn, c.footprint] {
+            if let match = text?.uppercased().firstMatch(of: connectorWord)?.output[2].substring { return "named as a connector (\(match))" }
+        }
+        if let v = c.value?.uppercased(), v.contains("SOCKET"), !["DIP", "DIL", "PLCC"].contains(where: v.contains) { return "named as a connector (SOCKET)" }
+        let nets = Set(pads.compactMap(\.net))
+        guard pads.count >= 4, nets.contains(where: isGround), nets.contains(where: { !isGround($0) && isPower($0) }),
+              quantity(c.value, units: ["f"]) == nil else { return nil }
+        if nets.count == 2, pads.allSatisfy({ $0.net != nil }) { return "\(pads.count) pads on \(nets.sorted(by: NaturalOrder.less).joined(separator: " and ")) only" }
+        return hasOnlyPlainPins(pads) ? "\(pads.count) passive pins named by number only" : nil
+    }
+
+    /// Words and makers that name a connector. Not TERMINAL alone: a regulator is a "3-terminal" part.
+    nonisolated(unsafe) static let connectorWord = try! Regex(
+        #"(^|[^A-Z])(CONN(ECTORS?)?(?![A-Z])|(PIN_?)?(HEADER|HDR)(?![A-Z])|PIN_?SOCKET|RECEPTACLE|RCPT|TERM(INAL)?[ _-]?(BLK|BLOCK|STRIP)|TERM (PWR|REDCUBE)"#
+            + #"|BUS[ _]?(PCI|ISA|AGP)|CARD[ _]?EDGE|PCB_?EDGE|JACK|D-?SUB|DB(9|15|25|37)(?![0-9])|MOLEX|SAMTEC|AMPHENOL|HARTING|WAGO|JST|HIROSE|HARWIN|PHOENIX)"#)
+
+    static func isJumper(_ c: Component) -> Bool {
+        ["JP", "JMP", "SJ", "SB"].contains(String(c.refdes.uppercased().prefix { $0.isLetter }))
+            || [c.value, c.mpn, c.footprint].contains { $0?.uppercased().contains("JUMPER") == true }
+    }
+
+    /// Every pin is typed passive and none has a name that says what it does: 1, P9, M2, or none at all.
+    static func hasOnlyPlainPins(_ pads: [Pad]) -> Bool {
+        !pads.isEmpty && pads.allSatisfy { pad in
+            pad.pinType == .passive && (pad.pin.map { $0 == pad.number || $0.uppercased().wholeMatch(of: plainPin) != nil } ?? true)
+        }
+    }
+    nonisolated(unsafe) static let plainPin = try! Regex("([A-Z]{0,2}[0-9]+([_~][0-9]+)?|COM|NC|SH|SHIELD)?")
+
     static func mentionsFrequency(_ value: String?) -> Bool {
         guard let v = value?.uppercased() else { return false }
         return v.contains("MHZ") || v.contains("KHZ")
@@ -232,6 +266,29 @@ enum Names {
         return !names.isDisjoint(with: ["VIN", "IN", "VI", "INPUT"]) && !names.isDisjoint(with: ["VOUT", "OUT", "VO", "OUTPUT"])
             && !names.isDisjoint(with: ["GND", "ADJ", "VSS"])
     }
+
+    /// A part of three pads with no class that is an IC rather than a potentiometer, header or discrete: pins of a
+    /// linear regulator, every pin typed as an active one, or a semiconductor package. Any one will do, since a board
+    /// file may give no pin names or types.
+    static func isSmallIC(_ c: Component, _ pads: [Pad]) -> Bool {
+        let words = [c.refdes, c.value ?? "", c.mpn ?? "", c.footprint].joined(separator: " ").uppercased()
+        let discrete = PartTable.discretePrefixes + PartTable.protectionPrefixes
+        if hasPrefix(c.mpn, discrete) || hasPrefix(c.value, discrete) || discreteWords.contains(where: words.contains) { return false }
+        let pins = Set(pads.compactMap { $0.pin?.uppercased() })
+        if pins.count >= 2, discretePins.contains(where: pins.isSubset) { return false }
+        if isLinearRegulator(pads) { return true }
+        let types = pads.map(\.pinType)
+        if types.contains(where: { $0 == .powerIn || $0 == .powerOut }), types.allSatisfy({ $0 != nil && $0 != .passive && $0 != .noConnect }) {
+            return true
+        }
+        return c.footprint.uppercased().contains(smallPackage)
+    }
+
+    static let discreteWords = ["FET", "NPN", "PNP", "TRANSISTOR", "DIODE", "SCHOTTKY", "ZENER", "TVS"]
+    /// Pin names of transistors and diode pairs.
+    static let discretePins: [Set<String>] = [["G", "D", "S"], ["B", "C", "E"], ["A", "K", "A1", "A2", "K1", "K2", "COM"]]
+    /// Packages three-lead semiconductors come in: SOT23, SOT-89, SC-70, TO-92, TO-252, DPAK.
+    nonisolated(unsafe) static let smallPackage = try! Regex(#"(^|[^A-Z0-9])((SOT|SC|TO)[-_ ]?[0-9]{2,3}($|[^0-9])|D2?PAK)"#)
 
     static let powerPackages = ["DPAK", "D2PAK", "TO-220", "TO220", "TO-263", "TO263", "TO-252", "TO252", "SO-8", "SO8", "SOIC-8",
                                 "SOIC8", "POWERPAK", "LFPAK", "SON", "DFN", "TDSON", "PQFN", "TOLL", "SOT-223", "SOT223", "PDFN"]

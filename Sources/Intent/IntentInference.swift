@@ -7,7 +7,7 @@ import Foundation
 /// It never looks at copper: every routing of one netlist gets the same intent, so routings compare fairly.
 public enum IntentInference {
     /// Changes whenever a rule changes, so stored rule entries from older rules are not taken for hand edits.
-    public static let version = "4"
+    public static let version = "5"
     /// A capacitor further than this from every IC pin on its rail decouples no pin, nm.
     static let decouplingReach = 25_000_000.0
     /// Capacitors of 10 µF and more on a rail are bulk capacitors; the margin keeps "10u" and "10uF" alike, whatever rounding gives.
@@ -81,6 +81,10 @@ private struct Rules {
                 kinds[c.refdes] = .oscillator
                 kindEvidence[c.refdes] = "pins \(pins)"
             }
+            if kinds[c.refdes] == nil || kinds[c.refdes] == .other, let clue = Names.connectorClue(c, padsByPart[c.refdes] ?? []) {
+                kinds[c.refdes] = .connector
+                kindEvidence[c.refdes] = clue
+            }
         }
         independentPartRoles()
         for net in nets { netCandidates(net) }
@@ -110,7 +114,7 @@ private struct Rules {
                 intent.evidence.append(c.kind != nil ? "part class \(kind!.rawValue)" : (kindEvidence[ref] ?? "reference prefix"))
             } else if kind == .connector {
                 intent.role = .connector; intent.confidence = c.kind == .connector ? 0.95 : 0.8
-                intent.evidence.append(c.kind == .connector ? "part class connector" : "reference prefix")
+                intent.evidence.append(c.kind == .connector ? "part class connector" : (kindEvidence[ref] ?? "reference prefix"))
             } else if kind == .resistor, let ohms = Names.resistance(c), ohms > 0, ohms <= 0.1 {
                 intent.role = .currentSenseResistor; intent.confidence = ohms <= 0.02 ? 0.9 : 0.8
                 intent.evidence.append("resistor of \(Names.ohms(ohms))")
@@ -416,6 +420,19 @@ private struct Rules {
 
     // MARK: Parts that need net roles
 
+    /// Whether a capacitor on one of the part's rails can serve it: its class is IC, or it has no class, joins three
+    /// nets or more and is either a part of four pads or more, or a smaller one on ground that its pins or package show
+    /// to be an IC (a three-pin regulator or supervisor). Without the last, a capacitor beside REG1 would go to a
+    /// far-off U1. Jumpers, and parts whose pins are all passive and unnamed (resistor networks, buttons), are not ICs.
+    func isIC(_ ref: String) -> Bool {
+        let kind = kinds[ref], pads = padsByPart[ref] ?? []
+        if kind == .ic { return true }
+        guard kind == nil || kind == .other, let c = components[ref] else { return false }
+        let nets = Set(pads.compactMap(\.net))
+        guard nets.count >= 3, !Names.isJumper(c), !Names.hasOnlyPlainPins(pads) else { return false }
+        return pads.count >= 4 || (nets.contains { roles[$0] == .ground } && Names.isSmallIC(c, pads))
+    }
+
     mutating func dependentPartRoles() {
         for c in board.components {
             let ref = c.refdes, kind = kinds[ref], pads = padsByPart[ref] ?? []
@@ -446,10 +463,7 @@ private struct Rules {
                         // The pin it serves: the nearest IC pin on the rail, unless a power transistor on the rail is
                         // nearer (then it bypasses a power stage) or the IC is out of reach.
                         let from = pads.first { $0.net == rail }!.position
-                        let candidates = (padsByNet[rail] ?? []).filter { pad in
-                            let k = kinds[pad.component]
-                            return k == .ic || k == .mosfet || ((k == nil || k == .other) && (padsByPart[pad.component]?.count ?? 0) >= 4)
-                        }
+                        let candidates = (padsByNet[rail] ?? []).filter { kinds[$0.component] == .mosfet || isIC($0.component) }
                         func closest(_ list: [Pad]) -> Pad? {
                             list.min { a, b in
                                 let da = Names.distance(a.position, from), db = Names.distance(b.position, from)

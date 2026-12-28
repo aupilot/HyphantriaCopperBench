@@ -148,6 +148,10 @@ A decoupling capacitor is assigned to the nearest IC pin on its rail, unless:
 
 Either way it decouples no pin, and the evidence says why.
 
+An "IC pin" belongs to a part whose class is IC (or whose reference is U or IC), or to a part with no class that joins three nets or more and has four pads or more. A part of three pads with no class, such as a regulator called REG1, counts too when it sits between the rail and ground and one of these holds: it has a regulator's pin names (IN, OUT and GND or ADJ), all its pins are typed as active ones, or it comes in a semiconductor package (SOT-23, SC-70, TO-92, DPAK…). Potentiometers, jumpers, resistor networks, and known transistors, diodes and protection parts do not count.
+
+A part whose reference says nothing (X10, BUS1, EXT1) is a connector when its value, part number or footprint names one (header, terminal block, PCI slot, or a connector maker such as Molex or WAGO), or when its pins show it: four pads or more on power and ground that join nothing else, or that are all passive and named by number only. It is then treated like any J or P part: capacitors beside it filter it, its distance from the board edge is scored, and its pins can feed a rail.
+
 ### The intent file
 
 `<project>.copperbench-intent.json` holds one entry per net and per part with a role. Each entry has its role, current class, partner, confidence, source, evidence and a fingerprint:
