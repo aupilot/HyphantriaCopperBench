@@ -1,0 +1,2 @@
+# The same bytes on every system: the rubric is checked by its SHA-256, and reports record the hash of every file read.
+* text=auto eol=lf

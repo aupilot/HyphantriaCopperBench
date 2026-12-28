@@ -1,4 +1,5 @@
 .build/
+.build-tests/
 .swiftpm/
 .DS_Store
 /out/

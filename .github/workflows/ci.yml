@@ -16,11 +16,19 @@ jobs:
           swift-build: 6.4.4-RELEASE
       - uses: actions/checkout@v4
       - run: swift build -c release
-      - run: swift test -c release
+      # The default build system finds no tests in a Windows release build (Swift 6.4.4) and still succeeds; the older
+      # one finds them all. It gets its own folder, so the binary below is not affected. No tests is a failure.
+      - name: Tests
+        shell: bash
+        run: |
+          swift test -c release --build-system native --scratch-path .build-tests 2>&1 | tee test.log
+          grep -Eq 'Test run with [1-9][0-9]* tests?' test.log || { echo "::error::No tests ran"; exit 1; }
       # COMPILE.md is unsure the Windows toolchain links the runtime statically: this step finds out without failing the job.
       - name: Static build (experimental)
         continue-on-error: true
         run: swift build -c release --static-swift-stdlib
+      # The binary that ships, on a real board: the example scores 9.03.
+      - run: .build/release/copperbench.exe examples/Reg.pcbd --no-intent-file --min-score 9 -o report.json
       - uses: actions/upload-artifact@v4
         with:
           name: copperbench-windows-x86_64
@@ -32,10 +40,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: swift build -c release
-      - run: swift test -c release
+      - name: Tests
+        shell: bash
+        run: |
+          swift test -c release 2>&1 | tee test.log
+          grep -Eq 'Test run with [1-9][0-9]* tests?' test.log || { echo "::error::No tests ran"; exit 1; }
       - name: Static build
         run: swift build -c release --static-swift-stdlib
       - run: strip .build/release/copperbench
+      # The binary that ships, on a real board: the example scores 9.03.
+      - run: .build/release/copperbench examples/Reg.pcbd --no-intent-file --min-score 9 -o report.json
       - uses: actions/upload-artifact@v4
         with:
           name: copperbench-linux-x86_64

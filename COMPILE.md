@@ -20,7 +20,7 @@ You can also open `Package.swift` in Xcode and build the `copperbench` scheme.
 
 ## Linux
 
-> Linux builds have not been run yet. The code avoids Apple-only APIs, so they are expected to work; please report any failure.
+> Built and tested by GitHub Actions on every push to `main`.
 
 Install a Swift 6 toolchain from [swift.org/install/linux](https://www.swift.org/install/linux/) (for example with `swiftly`). It includes Foundation and the clang used for the bundled Clipper2 C++ code, so nothing else is needed.
 
@@ -36,7 +36,7 @@ swift build -c release --static-swift-stdlib
 
 ## Windows
 
-> Windows builds have not been run yet. The code avoids Apple-only APIs, so they are expected to work; please report any failure.
+> Built and tested by GitHub Actions on every push to `main`.
 
 Install a Swift 6 toolchain and the Visual Studio Build Tools (with the Windows SDK) by following [swift.org/install/windows](https://www.swift.org/install/windows/). Then, in a new terminal:
 
@@ -48,6 +48,12 @@ The binary is `.build\release\copperbench.exe`. It needs the Swift runtime DLLs,
 
 ```powershell
 swift build -c release --static-swift-stdlib
+```
+
+To run the tests, name the older build system: in a release build, the default one of Swift 6.4 finds no tests on Windows, yet reports success.
+
+```powershell
+swift test -c release --build-system native --scratch-path .build-tests
 ```
 
 If your toolchain cannot link it statically, ship `copperbench.exe` in a zip together with the runtime DLLs from the toolchain's `Runtimes\<version>\usr\bin` folder (under `%LOCALAPPDATA%\Programs\Swift`).
