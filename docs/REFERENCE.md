@@ -413,7 +413,7 @@ python3 -I scripts/metric-stats.py --ref out/ref/*.json --other out/other/*.json
 | `Sources/Assess` | The assessment pipeline shared by the CLI and the tests |
 | `Sources/CopperHash` | SHA-256, so Linux needs no crypto package |
 | `Sources/copperbench` | The command-line entry point |
-| `Vendor/Hyphantria` | Hyphantria code copied from a pinned commit and trimmed to what CopperBench uses, see its `VENDOR.md` |
+| `Vendor/Hyphantria` | Hyphantria code copied from a pinned commit and trimmed to what CopperBench uses, see its [README](../Vendor/Hyphantria/README.md) |
 | `scripts/prune-vendor` | The index-store tools `sync-hyphantria.sh` uses to trim that copy |
 
 ## How the Hyphantria importer reads a board

@@ -2,7 +2,7 @@
 import PackageDescription
 
 // CopperBench builds with no package dependencies, so a static Linux binary needs
-// only the Swift toolchain. The Hyphantria code it needs is committed under Vendor/ (see VENDOR.md).
+// only the Swift toolchain. The Hyphantria code it needs is committed under Vendor/ (see its README.md).
 let vendor = "Vendor/Hyphantria"
 
 let package = Package(
